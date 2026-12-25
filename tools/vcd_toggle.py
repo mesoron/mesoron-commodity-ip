@@ -1,4 +1,4 @@
-# Copyright 2026 Mesoron
+# Copyright 2027 Mesoron
 # SPDX-License-Identifier: Apache-2.0
 """Toggle coverage from a value-change dump: the single-bit signals of a scope that changed both ways (0 to 1 and 1 to 0).
 

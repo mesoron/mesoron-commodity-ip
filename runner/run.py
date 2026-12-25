@@ -1,4 +1,4 @@
-# Copyright 2026 Mesoron
+# Copyright 2027 Mesoron
 # SPDX-License-Identifier: Apache-2.0
 """Run a block's tests: the Python model, the RTL in Icarus Verilog, the RTL in Verilator, cycle by cycle.
 

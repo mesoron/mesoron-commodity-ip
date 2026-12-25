@@ -1,4 +1,4 @@
-# Copyright 2026 Mesoron
+# Copyright 2027 Mesoron
 # SPDX-License-Identifier: Apache-2.0
 """Scenarios of io_uart: OpenTitan's UART behind our APB bridge. The checks compare the serial line
 and the register values with OpenTitan's UART documentation at commit 96f90ea5 (hw/ip/uart/doc: theory_of_operation.md,

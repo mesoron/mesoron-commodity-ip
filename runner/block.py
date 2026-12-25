@@ -1,4 +1,4 @@
-# Copyright 2026 Mesoron
+# Copyright 2027 Mesoron
 # SPDX-License-Identifier: Apache-2.0
 """A block folder (ip/<name>/): its description block.toml, its ports and source files, and the packing of port values
 into one vector per cycle (first port in the most significant bits)."""

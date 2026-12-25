@@ -1,4 +1,4 @@
-// Copyright 2026 Mesoron
+// Copyright 2027 Mesoron
 // SPDX-License-Identifier: Apache-2.0
 // apb2tlul: APB (requester side: ours) to TileLink-UL (OpenTitan's register interface), one access at a time.
 // 32-bit data, full-word accesses only (a_size 2, all byte lanes).

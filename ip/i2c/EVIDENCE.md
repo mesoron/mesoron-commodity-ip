@@ -46,7 +46,7 @@ Tags: [M] measured, with the date of the run. Runs recorded with Icarus Verilog 
 
 ## Fault coverage: the baseline [M, 2026-12-24]
 
-Faults injected into the gate-level netlist while all tests run one after another. A fault *with an effect* changes a functional output; it counts as *detected* when the alarm output `err` rises no later than one cycle after the first wrong output. Diagnostic coverage = detected / with an effect.
+Faults injected into the gate-level netlist while the tests of the campaign of 2026-12-24 run one after another (fewer than the tests listed above, which are of later dates). A fault *with an effect* changes a functional output; it counts as *detected* when the alarm output `err` rises no later than one cycle after the first wrong output. Diagnostic coverage = detected / with an effect.
 
 | Fault model | Faults | No effect | Detected | Undetected | Diagnostic coverage |
 |---|---|---|---|---|---|

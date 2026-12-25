@@ -1,4 +1,4 @@
-# Copyright 2026 Mesoron
+# Copyright 2027 Mesoron
 # SPDX-License-Identifier: Apache-2.0
 """The C++ main for Verilator: it drives the block's ports from a file of input values (one cycle a line, one decimal value
 per input port, in block.toml order) and writes the outputs it samples (one decimal value per output port), with the same

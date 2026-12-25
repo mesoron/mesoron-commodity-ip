@@ -1,4 +1,4 @@
-# Copyright 2026 Mesoron
+# Copyright 2027 Mesoron
 # SPDX-License-Identifier: Apache-2.0
 # Requirements of io_spi: OpenTitan's spi_host behind our APB bridge.
 # Sources: OpenTitan at commit 96f90ea5, hw/ip/spi_host/doc (Apache-2.0).

@@ -1,4 +1,4 @@
-# Copyright 2026 Mesoron
+# Copyright 2027 Mesoron
 # SPDX-License-Identifier: Apache-2.0
 """Cycle model of io_spi: OpenTitan's SPI host (commit 96f90ea5, one chip select, no pass-through) behind our APB to
 TileLink-UL bridge (apb2tlul, modelled in ../uart/model.py: ApbTlulBridge).

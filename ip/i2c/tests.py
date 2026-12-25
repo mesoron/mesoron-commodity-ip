@@ -1,4 +1,4 @@
-# Copyright 2026 Mesoron
+# Copyright 2027 Mesoron
 # SPDX-License-Identifier: Apache-2.0
 """Scenarios of io_i2c: OpenTitan's I2C behind our APB bridge. The checks follow the I2C's
 documentation at commit 96f90ea5 (hw/ip/i2c/doc). The other bus devices leave both lines high (scl_i = sda_i = 1); the

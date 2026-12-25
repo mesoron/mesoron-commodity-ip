@@ -1,4 +1,4 @@
-# Copyright 2026 Mesoron
+# Copyright 2027 Mesoron
 # SPDX-License-Identifier: Apache-2.0
 # Requirements of io_gpio: OpenTitan's gpio behind our APB bridge.
 # Sources: OpenTitan at commit 96f90ea5, hw/top_earlgrey/ip_autogen/gpio/doc (Apache-2.0).

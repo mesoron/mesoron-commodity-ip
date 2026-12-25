@@ -1,4 +1,4 @@
-// Copyright 2026 Mesoron
+// Copyright 2027 Mesoron
 // SPDX-License-Identifier: Apache-2.0
 // io_gpio: OpenTitan's GPIO (the Earl Grey top's generated version, third_party/opentitan, commit 96f90ea5, unchanged)
 // behind our APB bridge. 32 pins, inputs synchronized (GpioAsyncOn), no

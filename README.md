@@ -27,7 +27,8 @@ and every output of every cycle equals the model's. Cycle-exact: the same stimul
 Icarus on every cycle. Fault coverage: diagnostic coverage of single faults (nets stuck at 0 or 1, flip-flop bit flips)
 injected into the gate-level netlist, measured as given. It is low because the datapaths and state carry no protection of
 their own; only the register bus is checked by OpenTitan's integrity codes. The fault campaign itself is not part of this
-repository; its figures are shown as recorded.
+repository; its figures are shown as recorded. Each campaign ran on the tests of its date (workloads of 1,687 to 8,281
+cycles); the tests have grown since (the cycle counts in the table), so a campaign on today's tests may move the figures.
 
 Baseline and hardened, for one block: [docs/BASELINE_VS_SAFE.md](docs/BASELINE_VS_SAFE.md) puts the measured coverage of
 this UART next to that of Mesoron's safe UART.
@@ -66,6 +67,6 @@ Best effort, no SLA. No safety or certification support is offered for this code
 
 ## Licence
 
-Apache-2.0 ([LICENSE](LICENSE), [NOTICE](NOTICE)). Copyright 2026 Mesoron; the OpenTitan files keep their own headers.
+Apache-2.0 ([LICENSE](LICENSE), [NOTICE](NOTICE)). Copyright 2027 Mesoron; the OpenTitan files keep their own headers.
 
 More about Mesoron: https://mesoron.com

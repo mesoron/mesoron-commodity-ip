@@ -1,4 +1,4 @@
-# Copyright 2026 Mesoron
+# Copyright 2027 Mesoron
 # SPDX-License-Identifier: Apache-2.0
 """Scenarios of io_timer: OpenTitan's rv_timer behind our APB bridge. The checks follow the timer's
 documentation at commit 96f90ea5 (hw/ip/rv_timer/doc): a tick every CFG0.prescale + 1 cycles adds CFG0.step to mtime; the

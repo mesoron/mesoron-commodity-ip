@@ -1,4 +1,4 @@
-# Copyright 2026 Mesoron
+# Copyright 2027 Mesoron
 # SPDX-License-Identifier: Apache-2.0
 """Scenarios of io_spi: OpenTitan's SPI host behind our APB bridge. The checks follow the SPI host's
 documentation at commit 96f90ea5 (hw/ip/spi_host/doc): sck period 2 x (CLKDIV + 1) cycles; COMMAND.LEN + 1 bytes; in

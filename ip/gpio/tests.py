@@ -1,4 +1,4 @@
-# Copyright 2026 Mesoron
+# Copyright 2027 Mesoron
 # SPDX-License-Identifier: Apache-2.0
 """Scenarios of io_gpio: OpenTitan's GPIO behind our APB bridge. The checks follow the GPIO's
 documentation at commit 96f90ea5 (hw/top_earlgrey/ip_autogen/gpio/doc). The APB sequencer and the access checks are

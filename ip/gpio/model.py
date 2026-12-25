@@ -1,4 +1,4 @@
-# Copyright 2026 Mesoron
+# Copyright 2027 Mesoron
 # SPDX-License-Identifier: Apache-2.0
 """Cycle model of io_gpio: OpenTitan's GPIO (the Earl Grey top's generated version, commit 96f90ea5) behind our APB bridge
 apb2tlul (bridge/). step(i) returns this cycle's outputs, then advances the state (runner/testbench.py).

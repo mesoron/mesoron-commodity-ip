@@ -1,4 +1,4 @@
-# Copyright 2026 Mesoron
+# Copyright 2027 Mesoron
 # SPDX-License-Identifier: Apache-2.0
 """The testbench every simulator runs: it reads one input vector per cycle from a file and writes the outputs it samples.
 

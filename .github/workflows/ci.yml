@@ -1,4 +1,4 @@
-# Copyright 2026 Mesoron
+# Copyright 2027 Mesoron
 # SPDX-License-Identifier: Apache-2.0
 # Runs every block's tests with open tools only: the Python models, Icarus Verilog, Verilator (OSS CAD Suite, pinned).
 name: tests

@@ -1,4 +1,4 @@
-# Copyright 2026 Mesoron
+# Copyright 2027 Mesoron
 # SPDX-License-Identifier: Apache-2.0
 """Cycle model of io_i2c: OpenTitan's I2C (commit 96f90ea5) behind our APB to TileLink-UL bridge (apb2tlul).
 

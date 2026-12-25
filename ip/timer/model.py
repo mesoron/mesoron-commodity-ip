@@ -1,4 +1,4 @@
-# Copyright 2026 Mesoron
+# Copyright 2027 Mesoron
 # SPDX-License-Identifier: Apache-2.0
 """Cycle model of io_timer: OpenTitan's rv_timer (commit 96f90ea5; one hart, one comparator) behind our APB bridge
 apb2tlul (bridge/). step(i) returns this cycle's outputs, then advances the state (runner/testbench.py).

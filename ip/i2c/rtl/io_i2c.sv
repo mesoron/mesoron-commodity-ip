@@ -1,4 +1,4 @@
-// Copyright 2026 Mesoron
+// Copyright 2027 Mesoron
 // SPDX-License-Identifier: Apache-2.0
 // io_i2c: OpenTitan's I2C (controller and target; third_party/opentitan, commit 96f90ea5, unchanged) behind our APB
 // bridge. Register map: OpenTitan's (i2c_reg_pkg), byte addresses 0x00-0x7C.

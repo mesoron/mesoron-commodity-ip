@@ -1,4 +1,4 @@
-// Copyright 2026 Mesoron
+// Copyright 2027 Mesoron
 // SPDX-License-Identifier: Apache-2.0
 // io_timer: OpenTitan's timer rv_timer (third_party/opentitan, commit 96f90ea5, unchanged) behind our APB bridge.
 // One hart, one 64-bit timer with one comparator. Register map: OpenTitan's

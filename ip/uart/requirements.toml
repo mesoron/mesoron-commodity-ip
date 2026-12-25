@@ -1,4 +1,4 @@
-# Copyright 2026 Mesoron
+# Copyright 2027 Mesoron
 # SPDX-License-Identifier: Apache-2.0
 # Requirements of io_uart: OpenTitan's UART behind our APB bridge.
 # Sources: OpenTitan at commit 96f90ea5, hw/ip/uart/doc/theory_of_operation.md and registers.md (Apache-2.0).
