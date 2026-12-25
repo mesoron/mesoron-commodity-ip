@@ -1,0 +1,68 @@
+# Copyright 2026 Mesoron
+# SPDX-License-Identifier: Apache-2.0
+# Runs every block's tests with open tools only: the Python models, Icarus Verilog, Verilator (OSS CAD Suite, pinned).
+name: tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  OSS_CAD_SUITE_TAG: "2026-11-26"
+  OSS_CAD_SUITE_FILE: "oss-cad-suite-linux-x64-20261126.tgz"
+
+jobs:
+  models:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Models and their checks
+        run: python3 runner/run.py all --model-only
+
+  simulators:
+    runs-on: ubuntu-latest
+    needs: models
+    strategy:
+      fail-fast: false
+      matrix:
+        block: [uart, i2c, spi_host, gpio, timer]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Cache the OSS CAD Suite
+        id: cache
+        uses: actions/cache@v4
+        with:
+          path: oss-cad-suite
+          key: oss-cad-suite-${{ env.OSS_CAD_SUITE_TAG }}
+      - name: Install the OSS CAD Suite
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          curl -fsSL -o suite.tgz "https://github.com/YosysHQ/oss-cad-suite-build/releases/download/${OSS_CAD_SUITE_TAG}/${OSS_CAD_SUITE_FILE}"
+          tar -xzf suite.tgz
+          rm suite.tgz
+      - name: Tool versions
+        run: |
+          export PATH="$PWD/oss-cad-suite/bin:$PATH"
+          iverilog -V 2>&1 | head -1
+          verilator --version
+          yosys -V
+      - name: Model, Icarus, Verilator, requirements
+        run: |
+          export PATH="$PWD/oss-cad-suite/bin:$PATH"
+          python3 runner/run.py ${{ matrix.block }}
+      - name: Keep the results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: results-${{ matrix.block }}
+          path: build/*/summary.json

@@ -1,0 +1,148 @@
+# Copyright 2026 Mesoron
+# SPDX-License-Identifier: Apache-2.0
+# io_spi: the block's description, read by runner/run.py.
+name = "io_spi"
+top = "io_spi"
+description = "OpenTitan's SPI host: one chip select, standard, dual and quad modes, a command queue, a 72-word transmit and a 64-word receive FIFO, clock divider, polarity and phase; no pass-through (third_party/opentitan, commit 96f90ea5, Apache-2.0, unchanged), reached through our APB bridge apb2tlul (bridge/). `err` reports the bus-integrity alert (acknowledged here), a malformed alert pair, or a wrong response code. Reference: the cycle model model.py (bridge, registers, command queue, data FIFOs, byte packers, shift register and controller, written from the documentation at that commit, cycle timing settled from the RTL); the tests check the pins and registers against that documentation (hw/ip/spi_host/doc)."
+rtl = ["../../third_party/opentitan/rtl/prim_flop.sv", "../../third_party/opentitan/rtl/prim_xnor2.sv", "../../third_party/opentitan/rtl/prim_sec_anchor_buf.sv", "../../third_party/opentitan/rtl/prim_sec_anchor_flop.sv", "../../third_party/opentitan/rtl/tlul_sram_byte.sv", "../../third_party/opentitan/rtl/prim_diff_decode.sv", "../../third_party/opentitan/rtl/prim_alert_sender.sv", "../../third_party/opentitan/rtl/prim_flop_en.sv", "../../third_party/opentitan/rtl/prim_secded_inv_39_32_enc.sv", "../../third_party/opentitan/rtl/prim_secded_inv_39_32_dec.sv", "../../third_party/opentitan/rtl/tlul_adapter_racl.sv", "../../third_party/opentitan/rtl/prim_packer_fifo.sv", "../../third_party/opentitan/rtl/tlul_adapter_sram.sv", "../../third_party/opentitan/rtl/prim_fifo_sync_cnt.sv", "../../third_party/opentitan/rtl/tlul_adapter_reg_racl.sv", "../../third_party/opentitan/rtl/tlul_adapter_sram_racl.sv", "../../third_party/opentitan/rtl/tlul_err_resp.sv", "../../third_party/opentitan/rtl/prim_subreg_arb.sv", "../../third_party/opentitan/rtl/spi_host_byte_merge.sv", "../../third_party/opentitan/rtl/prim_fifo_sync.sv", "../../third_party/opentitan/rtl/tlul_data_integ_dec.sv", "../../third_party/opentitan/rtl/tlul_fifo_sync.sv", "../../third_party/opentitan/rtl/prim_secded_inv_64_57_enc.sv", "../../third_party/opentitan/rtl/prim_buf.sv", "../../third_party/opentitan/rtl/spi_host_shift_register.sv", "../../third_party/opentitan/rtl/spi_host_byte_select.sv", "../../third_party/opentitan/rtl/tlul_err.sv", "../../third_party/opentitan/rtl/prim_secded_inv_64_57_dec.sv", "../../third_party/opentitan/rtl/spi_host_fsm.sv", "../../third_party/opentitan/rtl/prim_onehot_check.sv", "../../third_party/opentitan/rtl/tlul_data_integ_enc.sv", "../../third_party/opentitan/rtl/tlul_socket_1n.sv", "../../third_party/opentitan/rtl/prim_subreg_pkg.sv", "../../third_party/opentitan/rtl/prim_subreg_ext.sv", "../../third_party/opentitan/rtl/tlul_cmd_intg_chk.sv", "../../third_party/opentitan/rtl/tlul_rsp_intg_gen.sv", "../../third_party/opentitan/rtl/prim_subreg.sv", "../../third_party/opentitan/rtl/prim_reg_we_check.sv", "../../third_party/opentitan/rtl/tlul_adapter_reg.sv", "../../third_party/opentitan/rtl/prim_secded_pkg.sv", "../../third_party/opentitan/rtl/spi_host_data_fifos.sv", "../../third_party/opentitan/rtl/spi_host_command_queue.sv", "../../third_party/opentitan/rtl/spi_host_reg_top.sv", "../../third_party/opentitan/rtl/spi_host_cmd_pkg.sv", "../../third_party/opentitan/rtl/prim_util_pkg.sv", "../../third_party/opentitan/rtl/spi_host_window.sv", "../../third_party/opentitan/rtl/spi_device_reg_pkg.sv", "../../third_party/opentitan/rtl/spi_host_reg_pkg.sv", "../../third_party/opentitan/rtl/spi_host_core.sv", "../../third_party/opentitan/rtl/prim_intr_hw.sv", "../../third_party/opentitan/rtl/prim_mubi_pkg.sv", "../../third_party/opentitan/rtl/top_pkg.sv", "../../third_party/opentitan/rtl/tlul_pkg.sv", "../../third_party/opentitan/rtl/top_racl_pkg.sv", "../../third_party/opentitan/rtl/prim_alert_pkg.sv", "../../third_party/opentitan/rtl/spi_host.sv", "../../third_party/opentitan/rtl/spi_device_pkg.sv", "../../third_party/opentitan/rtl/tlul_cmd_intg_gen.sv", "../../third_party/opentitan/rtl/tlul_rsp_intg_chk.sv", "../../bridge/apb2tlul.sv", "rtl/io_spi.sv"]
+defines = ["SYNTHESIS"]
+include_dirs = ["../../third_party/opentitan/rtl"]
+clock = "clk"
+reset = "rst_n"
+reset_active = 0
+alarms = ["err"]
+notes = [
+  "OpenTitan's RTL (third_party/opentitan, commit 96f90ea5) is used unchanged; it comes without functional-safety work products.",
+  "The OpenTitan blocks use an asynchronous active-low reset: release it synchronously to the clock.",
+  "Plain peripheral without safety mechanisms: the datapath and FIFOs carry no protection of their own; only the register bus is checked (OpenTitan's integrity codes).",
+  "APB: the requester drops `psel` in the cycle after `pready`; an access takes three cycles (setup, one wait, ready).",
+  "`err` is a bus-integrity alarm (level) for the integrator to connect.",
+]
+
+[[port]]
+name = "psel"
+desc = "APB select: an access to this block (setup cycle, then access phase)"
+dir = "in"
+width = 1
+[[port]]
+name = "penable"
+desc = "APB enable: the access phase (second and later cycles of an access)"
+dir = "in"
+width = 1
+[[port]]
+name = "pwrite"
+desc = "APB direction: 1 write, 0 read"
+dir = "in"
+width = 1
+[[port]]
+name = "paddr"
+desc = "APB byte address of the register (word aligned)"
+dir = "in"
+width = 6
+[[port]]
+name = "pwdata"
+desc = "APB write data"
+dir = "in"
+width = 32
+[[port]]
+name = "prdata"
+desc = "APB read data, valid with `pready` (0 otherwise; 0 on a write, 0xFFFFFFFF on a refused read)"
+dir = "out"
+width = 32
+[[port]]
+name = "pready"
+desc = "APB ready: the access ends (its third cycle)"
+dir = "out"
+width = 1
+[[port]]
+name = "pslverr"
+desc = "APB error, with `pready`: the access was refused (no register at the address, misaligned, or a bad response code)"
+dir = "out"
+width = 1
+[[port]]
+name = "sd_i"
+desc = "serial data in, sd[3:0] (standard mode reads sd[1])"
+dir = "in"
+width = 4
+[[port]]
+name = "sck"
+desc = "serial clock, period 2 x (CLKDIV + 1) cycles, idle level CPOL"
+dir = "out"
+width = 1
+[[port]]
+name = "sck_en"
+desc = "sck pad enable (CONTROL.OUTPUT_EN)"
+dir = "out"
+width = 1
+[[port]]
+name = "csb"
+desc = "chip select, active low"
+dir = "out"
+width = 1
+[[port]]
+name = "csb_en"
+desc = "csb pad enable (CONTROL.OUTPUT_EN)"
+dir = "out"
+width = 1
+[[port]]
+name = "sd_o"
+desc = "serial data out, sd[3:0] (standard mode drives sd[0])"
+dir = "out"
+width = 4
+[[port]]
+name = "sd_en"
+desc = "sd pad enables: sd[0] for a standard write, sd[1:0] / sd[3:0] for dual / quad writes; 0 while csb is high or OUTPUT_EN is 0"
+dir = "out"
+width = 4
+[[port]]
+name = "irq"
+desc = "interrupt lines: 0 error (event), 1 spi_event (status: EVENT_ENABLE AND the host's state), registered"
+dir = "out"
+width = 2
+[[port]]
+name = "err"
+desc = "alarm: the IP's bus-integrity alert, a malformed alert pair, or a wrong response integrity code (level)"
+dir = "out"
+width = 1
+
+[[op]]
+name = "Register read"
+when = "APB read at a mapped word address (RXDATA 0x24 pops the receive FIFO)"
+response = "`pready` with the register's value of the setup cycle (STATUS: the state of the cycle before) (SPI-005)"
+latency = "3 cycles"
+errors = "`pslverr` at an unmapped or misaligned address or on a read of TXDATA; ERROR_STATUS.UNDERFLOW on a read of an empty RXDATA (SPI-005, SPI-007)"
+
+[[op]]
+name = "Register write"
+when = "APB write at a mapped word address"
+response = "`pready` (prdata 0); the register takes the value at the end of the setup cycle; TXDATA pushes a word into the 72-word transmit FIFO; ERROR_STATUS and INTR_STATE.ERROR are write-1-to-clear (SPI-005)"
+latency = "3 cycles"
+errors = "`pslverr` and no change at an unmapped or misaligned address or on a write to RXDATA; ERROR_STATUS.OVERFLOW on a write to a full TXDATA"
+
+[[op]]
+name = "Queue a command"
+when = "a write to COMMAND"
+response = "the segment (LEN + 1 bytes, direction, speed, CSAAT) and the CONFIGOPTS of that cycle enter the 4-deep command queue (SPI-001)"
+latency = "queued at the end of the setup cycle"
+errors = "ERROR_STATUS.CMDBUSY with the queue full, CMDINVAL for a bidirectional dual/quad or a reserved speed, CSIDINVAL for CSID >= 1; any ERROR_STATUS bit stops the host until cleared; the error interrupt (SPI-004)"
+
+[[op]]
+name = "Run a segment"
+when = "a queued command, CONTROL.SPIEN = 1 and ERROR_STATUS = 0"
+response = "csb low after CSNIDLE (on a configuration change) and CSNLEAD; LEN + 1 bytes on sck with CPOL/CPHA; written bytes (TXDATA words, least significant byte first) leave most significant bit first on sd[0] (sd[1:0], sd[3:0] at dual/quad); read bytes are packed into RXDATA words; csb high after CSNTRAIL unless CSAAT (SPI-001, SPI-002, SPI-003, SPI-007)"
+latency = "each bit one sck period of 2 x (CLKDIV + 1) cycles"
+errors = "– (the host stalls, STATUS.TXSTALL / RXSTALL, while it waits for a byte to send or for room for a received byte)"
+
+[[op]]
+name = "Software reset"
+when = "CONTROL.SW_RST = 1"
+response = "the controller returns to idle, the command queue, both data FIFOs and the packers are emptied"
+latency = "1 cycle"
+errors = "–"
+
+[[op]]
+name = "Interrupts"
+when = "an error (enabled in ERROR_ENABLE; an access error always) or a state named in EVENT_ENABLE (idle, ready, watermarks, TX empty, RX full), or INTR_TEST"
+response = "INTR_STATE.ERROR latches until written with 1; SPI_EVENT follows the condition; `irq` = INTR_STATE AND INTR_ENABLE one cycle later (SPI-004, SPI-007)"
+latency = "1 cycle to INTR_STATE, 1 cycle to `irq`"
+errors = "–"

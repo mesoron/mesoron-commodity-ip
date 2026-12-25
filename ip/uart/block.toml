@@ -1,0 +1,135 @@
+# Copyright 2026 Mesoron
+# SPDX-License-Identifier: Apache-2.0
+# io_uart: the block's description, read by runner/run.py.
+name = "io_uart"
+top = "io_uart"
+description = "OpenTitan's UART (third_party/opentitan, commit 96f90ea5, Apache-2.0, unchanged): 8 data bits, optional even or odd parity, one stop bit, a 16-bit baud-rate NCO with 16 times oversampling, a 32-byte transmit and a 64-byte receive FIFO, nine interrupts. Reached through our APB bridge (apb2tlul: APB to TileLink-UL with OpenTitan's command and data integrity codes added and the response code checked). `err` reports the UART's bus-integrity alert (acknowledged here), a malformed alert pair, or a wrong response code. Reference: the cycle model model.py (bridge, registers, FIFOs, transmitter, receiver and interrupts, written from the UART documentation at that commit, cycle timing settled from the RTL); the tests check the line and the registers against that documentation."
+rtl = ["../../third_party/opentitan/rtl/prim_xnor2.sv", "../../third_party/opentitan/rtl/prim_fifo_sync_cnt.sv", "../../third_party/opentitan/rtl/prim_sec_anchor_buf.sv", "../../third_party/opentitan/rtl/prim_diff_decode.sv", "../../third_party/opentitan/rtl/prim_sec_anchor_flop.sv", "../../third_party/opentitan/rtl/prim_secded_inv_39_32_dec.sv", "../../third_party/opentitan/rtl/prim_flop_2sync.sv", "../../third_party/opentitan/rtl/prim_intr_hw.sv", "../../third_party/opentitan/rtl/prim_alert_sender.sv", "../../third_party/opentitan/rtl/prim_flop.sv", "../../third_party/opentitan/rtl/uart_rx.sv", "../../third_party/opentitan/rtl/prim_secded_pkg.sv", "../../third_party/opentitan/rtl/uart_tx.sv", "../../third_party/opentitan/rtl/prim_fifo_sync.sv", "../../third_party/opentitan/rtl/tlul_err.sv", "../../third_party/opentitan/rtl/prim_subreg_arb.sv", "../../third_party/opentitan/rtl/tlul_data_integ_dec.sv", "../../third_party/opentitan/rtl/prim_onehot_check.sv", "../../third_party/opentitan/rtl/prim_buf.sv", "../../third_party/opentitan/rtl/prim_subreg_ext.sv", "../../third_party/opentitan/rtl/tlul_data_integ_enc.sv", "../../third_party/opentitan/rtl/tlul_cmd_intg_chk.sv", "../../third_party/opentitan/rtl/tlul_rsp_intg_gen.sv", "../../third_party/opentitan/rtl/prim_subreg.sv", "../../third_party/opentitan/rtl/tlul_adapter_reg.sv", "../../third_party/opentitan/rtl/prim_reg_we_check.sv", "../../third_party/opentitan/rtl/prim_subreg_pkg.sv", "../../third_party/opentitan/rtl/uart_reg_pkg.sv", "../../third_party/opentitan/rtl/prim_util_pkg.sv", "../../third_party/opentitan/rtl/uart_reg_top.sv", "../../third_party/opentitan/rtl/prim_secded_inv_64_57_dec.sv", "../../third_party/opentitan/rtl/top_pkg.sv", "../../third_party/opentitan/rtl/prim_secded_inv_64_57_enc.sv", "../../third_party/opentitan/rtl/uart_core.sv", "../../third_party/opentitan/rtl/prim_secded_inv_39_32_enc.sv", "../../third_party/opentitan/rtl/prim_mubi_pkg.sv", "../../third_party/opentitan/rtl/tlul_cmd_intg_gen.sv", "../../third_party/opentitan/rtl/tlul_rsp_intg_chk.sv", "../../third_party/opentitan/rtl/top_racl_pkg.sv", "../../third_party/opentitan/rtl/uart.sv", "../../third_party/opentitan/rtl/prim_alert_pkg.sv", "../../third_party/opentitan/rtl/tlul_pkg.sv", "../../bridge/apb2tlul.sv", "rtl/io_uart.sv"]
+defines = ["SYNTHESIS"]
+include_dirs = ["../../third_party/opentitan/rtl"]
+clock = "clk"
+reset = "rst_n"
+reset_active = 0
+alarms = ["err"]
+notes = [
+  "OpenTitan's RTL (third_party/opentitan, commit 96f90ea5) is used unchanged; it comes without functional-safety work products.",
+  "The OpenTitan blocks use an asynchronous active-low reset: release it synchronously to the clock.",
+  "Plain peripheral without safety mechanisms: the datapath and FIFOs carry no protection of their own; only the register bus is checked (OpenTitan's integrity codes).",
+  "APB: the requester drops `psel` in the cycle after `pready`; an access takes three cycles (setup, one wait, ready).",
+  "`err` is a bus-integrity alarm (level) for the integrator to connect.",
+]
+
+[[port]]
+name = "psel"
+desc = "APB select: an access to this block (setup cycle, then access phase)"
+dir = "in"
+width = 1
+[[port]]
+name = "penable"
+desc = "APB enable: the access phase (second and later cycles of an access)"
+dir = "in"
+width = 1
+[[port]]
+name = "pwrite"
+desc = "APB direction: 1 write, 0 read"
+dir = "in"
+width = 1
+[[port]]
+name = "paddr"
+desc = "APB byte address of the register (word aligned)"
+dir = "in"
+width = 6
+[[port]]
+name = "pwdata"
+desc = "APB write data"
+dir = "in"
+width = 32
+[[port]]
+name = "rx"
+desc = "serial receive line (asynchronous, synchronized inside; idle 1)"
+dir = "in"
+width = 1
+[[port]]
+name = "prdata"
+desc = "APB read data, valid with `pready` (0 otherwise; 0xFFFFFFFF on a write or a refused access)"
+dir = "out"
+width = 32
+[[port]]
+name = "pready"
+desc = "APB ready: the access ends (its third cycle)"
+dir = "out"
+width = 1
+[[port]]
+name = "pslverr"
+desc = "APB error, with `pready`: the access was refused (no register at the address, misaligned, or a bad response code)"
+dir = "out"
+width = 1
+[[port]]
+name = "tx"
+desc = "serial transmit line (idle 1)"
+dir = "out"
+width = 1
+[[port]]
+name = "tx_en"
+desc = "transmit pad enable (always 1)"
+dir = "out"
+width = 1
+[[port]]
+name = "irq"
+desc = "interrupt lines: 0 tx_watermark, 1 rx_watermark, 2 tx_done, 3 rx_overflow, 4 rx_frame_err, 5 rx_break_err, 6 rx_timeout, 7 rx_parity_err, 8 tx_empty (INTR_STATE AND INTR_ENABLE, registered)"
+dir = "out"
+width = 9
+[[port]]
+name = "err"
+desc = "alarm: the IP's bus-integrity alert, a malformed alert pair, or a wrong response integrity code (level)"
+dir = "out"
+width = 1
+
+[[op]]
+name = "Register read"
+when = "APB read (`psel`, then `penable`) at a mapped word address"
+response = "`pready` with the register's value of the setup cycle on `prdata`; reading RDATA removes the oldest received byte (UART-003, UART-006)"
+latency = "3 cycles (setup, one wait, ready)"
+errors = "`pslverr` at an unmapped or misaligned address (UART-006)"
+
+[[op]]
+name = "Register write"
+when = "APB write at a mapped word address"
+response = "`pready`; the register takes the value at the end of the setup cycle (WDATA and FIFO_CTRL act on the core one cycle later); INTR_STATE is write-1-to-clear (UART-006)"
+latency = "3 cycles"
+errors = "`pslverr` and no change at an unmapped or misaligned address (UART-006)"
+
+[[op]]
+name = "Transmit a byte"
+when = "a byte in the transmit FIFO (WDATA) with CTRL.TX = 1 and the transmitter idle"
+response = "a frame on `tx`: start 0, 8 data bits LSB first, the parity bit with CTRL.PARITY_EN (odd with PARITY_ODD), stop 1; each bit 16 x 2^16 / CTRL.NCO cycles; tx_done and tx_empty / tx_watermark follow (UART-001, UART-002)"
+latency = "the start bit begins 6 to one bit time + 3 cycles after the WDATA write's setup cycle (it waits for the transmitter's next bit tick; measured on the model at NCO 0x8000: 6 to 35 cycles)"
+errors = "–"
+
+[[op]]
+name = "Receive a byte"
+when = "a falling edge on `rx` (2 cycles of synchronizer) with CTRL.RX = 1"
+response = "the frame sampled in each bit's middle; with a high stop bit and a correct parity the byte enters the receive FIFO (RXLVL + 1, rx_watermark) (UART-003)"
+latency = "the byte is readable 4 to 5 cycles after the middle of the stop bit (2 synchronizer cycles, the x16 tick phase, `rx_valid` registered; measured on the model)"
+errors = "INTR_STATE.RX_FRAME_ERR on a low stop bit, RX_PARITY_ERR on a wrong parity bit (the byte is dropped), RX_BREAK_ERR after 2/4/8/16 all-zero frames (CTRL.RXBLVL), RX_OVERFLOW with the FIFO full, RX_TIMEOUT after TIMEOUT_CTRL.VAL bit times without a change (UART-004)"
+
+[[op]]
+name = "System loopback"
+when = "CTRL.SLPBK = 1"
+response = "the transmitter's output feeds the receiver; `tx` stays 1 (UART-005)"
+latency = "as transmit, then receive"
+errors = "–"
+
+[[op]]
+name = "FIFO reset"
+when = "a write to FIFO_CTRL with RXRST or TXRST"
+response = "the FIFO(s) emptied (levels 0, STATUS.TXEMPTY/RXEMPTY) (UART-008)"
+latency = "at the end of the cycle after the write's setup cycle"
+errors = "–"
+
+[[op]]
+name = "Interrupts"
+when = "an event (see Receive a byte; tx_done when the last frame ends) or a write to INTR_TEST"
+response = "event-type bits latch in INTR_STATE until written with 1; status-type bits (tx_watermark, rx_watermark, tx_empty) follow their condition; `irq` = INTR_STATE AND INTR_ENABLE one cycle later (UART-004)"
+latency = "1 cycle to INTR_STATE, 1 cycle to `irq`"
+errors = "–"

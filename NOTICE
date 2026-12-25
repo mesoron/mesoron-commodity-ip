@@ -1,0 +1,11 @@
+Mesoron commodity IP
+Copyright 2026 Mesoron
+
+This product includes software developed as part of the OpenTitan project
+(https://github.com/lowRISC/opentitan, commit 96f90ea5ed3ecead5a32ecdb1dfc6349aa340586),
+Copyright lowRISC contributors (OpenTitan project), licensed under the Apache License, Version 2.0.
+Those files are in third_party/opentitan/ and are unchanged; their list and SHA-256 sums are in
+third_party/opentitan/SOURCE.toml.
+
+The open tools the runner calls (Icarus Verilog, Verilator, Yosys and its slang front end) are not
+included; they are installed separately under their own licences.

@@ -1,0 +1,34 @@
+# Copyright 2026 Mesoron
+# SPDX-License-Identifier: Apache-2.0
+# Requirements of io_timer: OpenTitan's rv_timer behind our APB bridge.
+# Sources: OpenTitan at commit 96f90ea5, hw/ip/rv_timer/doc (Apache-2.0).
+
+[[req]]
+id = "TMR-001"
+text = "With CTRL.ACTIVE set, mtime (TIMER_V_LOWER, TIMER_V_UPPER) grows by CFG0.step every CFG0.prescale + 1 clock cycles."
+source = "OpenTitan rv_timer, theory_of_operation.md (tick generator; the prescaler example 47 for a 1 us tick at 48 MHz), commit 96f90ea5"
+verify = ["test:count_prescale", "test:count_step", "test:wrap_64", "test:long_prescale", "test:prescale_full"]
+
+[[req]]
+id = "TMR-002"
+text = "With the interrupt enabled, the interrupt line rises once mtime reaches mtimecmp (COMPARE_LOWER, COMPARE_UPPER) and INTR_STATE is set; raising mtimecmp above mtime and clearing INTR_STATE lowers it."
+source = "OpenTitan rv_timer, theory_of_operation.md (mtime >= mtimecmp raises the interrupt) and registers.md, commit 96f90ea5"
+verify = ["test:compare_irq", "test:wrap_64", "test:compare_rearm", "test:irq_mask"]
+
+[[req]]
+id = "TMR-003"
+text = "With CTRL.ACTIVE clear, mtime stays and no interrupt is raised, even with a compare value already passed."
+source = "OpenTitan rv_timer, registers.md (CTRL.active), commit 96f90ea5"
+verify = ["test:inactive"]
+
+[[req]]
+id = "TMR-004"
+text = "Register access through APB: every access ends with `pready` in its third cycle; after reset CTRL 0, CFG0 0x10000 (step 1, prescale 0), mtime 0, mtimecmp all ones, interrupts disabled; an access outside the register map ends with `pslverr` and changes nothing."
+source = "Mesoron (apb2tlul); registers.md (reset values)"
+verify = ["test:reset_values", "test:bus_errors", "test:bus_misaligned"]
+
+[[req]]
+id = "TMR-005"
+text = "Without a hardware fault `err` is never raised."
+source = "Mesoron library"
+verify = ["test:reset_values", "test:count_prescale", "test:compare_irq", "test:bus_errors", "test:wrap_64", "test:prescale_full", "test:irq_mask", "test:bus_misaligned"]

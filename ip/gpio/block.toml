@@ -1,0 +1,135 @@
+# Copyright 2026 Mesoron
+# SPDX-License-Identifier: Apache-2.0
+# io_gpio: the block's description, read by runner/run.py.
+name = "io_gpio"
+top = "io_gpio"
+description = "OpenTitan's GPIO (the Earl Grey top's generated version): 32 pins with output and output-enable registers (direct and masked writes), synchronized inputs, a 16-cycle input filter per pin, interrupts on rising and falling edges and on levels (third_party/opentitan, commit 96f90ea5, Apache-2.0, unchanged), reached through our APB bridge apb2tlul (bridge/). `err` reports the bus-integrity alert (acknowledged here), a malformed alert pair, or a wrong response code. A cycle model (model.py, written from that documentation, with the cycle timing taken from the RTL) is the reference; the tests check the pins and registers against the documentation at that commit (hw/top_earlgrey/ip_autogen/gpio/doc)."
+rtl = ["../../third_party/opentitan/rtl/prim_xnor2.sv", "../../third_party/opentitan/rtl/prim_flop.sv", "../../third_party/opentitan/rtl/prim_sec_anchor_buf.sv", "../../third_party/opentitan/rtl/prim_flop_2sync.sv", "../../third_party/opentitan/rtl/prim_sec_anchor_flop.sv", "../../third_party/opentitan/rtl/prim_diff_decode.sv", "../../third_party/opentitan/rtl/prim_secded_inv_39_32_dec.sv", "../../third_party/opentitan/rtl/prim_alert_sender.sv", "../../third_party/opentitan/rtl/tlul_data_integ_enc.sv", "../../third_party/opentitan/rtl/prim_buf.sv", "../../third_party/opentitan/rtl/prim_onehot_check.sv", "../../third_party/opentitan/rtl/tlul_err.sv", "../../third_party/opentitan/rtl/prim_filter_ctr.sv", "../../third_party/opentitan/rtl/tlul_data_integ_dec.sv", "../../third_party/opentitan/rtl/prim_secded_pkg.sv", "../../third_party/opentitan/rtl/prim_subreg_arb.sv", "../../third_party/opentitan/rtl/prim_subreg_ext.sv", "../../third_party/opentitan/rtl/tlul_cmd_intg_chk.sv", "../../third_party/opentitan/rtl/tlul_rsp_intg_gen.sv", "../../third_party/opentitan/rtl/prim_subreg.sv", "../../third_party/opentitan/rtl/prim_subreg_pkg.sv", "../../third_party/opentitan/rtl/prim_reg_we_check.sv", "../../third_party/opentitan/rtl/tlul_adapter_reg.sv", "../../third_party/opentitan/rtl/gpio_reg_pkg.sv", "../../third_party/opentitan/rtl/prim_mubi_pkg.sv", "../../third_party/opentitan/rtl/prim_secded_inv_64_57_dec.sv", "../../third_party/opentitan/rtl/top_pkg.sv", "../../third_party/opentitan/rtl/prim_secded_inv_39_32_enc.sv", "../../third_party/opentitan/rtl/gpio_reg_top.sv", "../../third_party/opentitan/rtl/prim_secded_inv_64_57_enc.sv", "../../third_party/opentitan/rtl/prim_intr_hw.sv", "../../third_party/opentitan/rtl/prim_util_pkg.sv", "../../third_party/opentitan/rtl/tlul_rsp_intg_chk.sv", "../../third_party/opentitan/rtl/tlul_cmd_intg_gen.sv", "../../third_party/opentitan/rtl/prim_alert_pkg.sv", "../../third_party/opentitan/rtl/top_racl_pkg.sv", "../../third_party/opentitan/rtl/gpio.sv", "../../third_party/opentitan/rtl/gpio_pkg.sv", "../../third_party/opentitan/rtl/tlul_pkg.sv", "../../bridge/apb2tlul.sv", "rtl/io_gpio.sv"]
+defines = ["SYNTHESIS"]
+include_dirs = ["../../third_party/opentitan/rtl"]
+clock = "clk"
+reset = "rst_n"
+reset_active = 0
+alarms = ["err"]
+notes = [
+  "OpenTitan's RTL (third_party/opentitan, commit 96f90ea5) is used unchanged; it comes without functional-safety work products.",
+  "The OpenTitan blocks use an asynchronous active-low reset: release it synchronously to the clock.",
+  "Plain peripheral without safety mechanisms: the datapath and FIFOs carry no protection of their own; only the register bus is checked (OpenTitan's integrity codes).",
+  "APB: the requester drops `psel` in the cycle after `pready`; an access takes three cycles (setup, one wait, ready).",
+  "`err` is a bus-integrity alarm (level) for the integrator to connect.",
+]
+
+[[port]]
+name = "psel"
+desc = "APB select: an access to the GPIO's registers is under way"
+dir = "in"
+width = 1
+[[port]]
+name = "penable"
+desc = "APB enable: the access phase (second and later cycles of an access)"
+dir = "in"
+width = 1
+[[port]]
+name = "pwrite"
+desc = "APB direction: 1 write, 0 read"
+dir = "in"
+width = 1
+[[port]]
+name = "paddr"
+desc = "APB byte address of the register (OpenTitan's map, 0x000-0x2FC, word aligned)"
+dir = "in"
+width = 10
+[[port]]
+name = "pwdata"
+desc = "APB write data"
+dir = "in"
+width = 32
+[[port]]
+name = "prdata"
+desc = "APB read data, valid with `pready` (all ones for a write or an error response)"
+dir = "out"
+width = 32
+[[port]]
+name = "pready"
+desc = "APB ready: the access ends in this cycle (the third cycle of every access)"
+dir = "out"
+width = 1
+[[port]]
+name = "pslverr"
+desc = "APB error with `pready`: no register at the address, or a misaligned address"
+dir = "out"
+width = 1
+[[port]]
+name = "gpio_i"
+desc = "the 32 pins' input levels (asynchronous; synchronized in two flops)"
+dir = "in"
+width = 32
+[[port]]
+name = "gpio_o"
+desc = "the 32 pins' output levels (DATA_OUT)"
+dir = "out"
+width = 32
+[[port]]
+name = "gpio_en"
+desc = "the 32 pins' output enables (DATA_OE)"
+dir = "out"
+width = 32
+[[port]]
+name = "irq"
+desc = "one interrupt line per pin: INTR_STATE & INTR_ENABLE, registered"
+dir = "out"
+width = 32
+[[port]]
+name = "err"
+desc = "the bus-integrity alert, a malformed alert pair or a wrong response code (a hardware fault), level"
+dir = "out"
+width = 1
+
+[[op]]
+name = "Register read"
+when = "`psel` = 1, `pwrite` = 0 (setup), then `penable` = 1 for two cycles"
+response = "`prdata` = the register's value sampled in the setup cycle, with `pready` in the third cycle (GPIO-005)"
+latency = "3 cycles"
+errors = "`pslverr` for an address with no register or not word-aligned (GPIO-005)"
+
+[[op]]
+name = "Set the pins (direct)"
+when = "a write to DIRECT_OUT or DIRECT_OE, or to PER_PIN_IO_i / PER_PIN_OE_i for one pin"
+response = "`gpio_o` / `gpio_en` take the written value; reads of DIRECT_OUT return it (GPIO-001)"
+latency = "1 cycle after the setup cycle"
+errors = "–"
+
+[[op]]
+name = "Set the pins (masked)"
+when = "a write to MASKED_OUT_LOWER/UPPER or MASKED_OE_LOWER/UPPER: mask in bits 31:16, data in 15:0"
+response = "only the pins whose mask bit is 1 take the data bit (GPIO-001)"
+latency = "1 cycle after the setup cycle"
+errors = "–"
+
+[[op]]
+name = "Sample the pins"
+when = "`gpio_i` changes"
+response = "DATA_IN shows the new level after two synchronizer flops and its own register (GPIO-002); with CTRL_EN_INPUT_FILTER set, only after the level has been stable 16 cycles (GPIO-004)"
+latency = "3 cycles to DATA_IN unfiltered; 18 filtered"
+errors = "–"
+
+[[op]]
+name = "Interrupt on edge or level"
+when = "a filtered rising (falling) edge on a pin with INTR_CTRL_EN_RISING (FALLING) set, or a level with EN_LVLHIGH / EN_LVLLOW set; or a write of 1 to INTR_TEST"
+response = "the pin's INTR_STATE bit is set; its `irq` line rises when INTR_ENABLE allows it (GPIO-003)"
+latency = "INTR_STATE 1 cycle after the filtered edge, `irq` one cycle later"
+errors = "–"
+
+[[op]]
+name = "Clear interrupts"
+when = "a write of 1s to INTR_STATE"
+response = "those bits clear (a clear wins over an event in the same cycle); `irq` falls the cycle after (GPIO-003)"
+latency = "2 cycles after the setup cycle"
+errors = "–"
+
+[[op]]
+name = "Integrity alarm"
+when = "a hardware fault: a bad command or response integrity code, a register write enable not one-hot, or a malformed alert pair"
+response = "`err` = 1 (GPIO-006: never without a fault)"
+latency = "the cycle of the fault"
+errors = "`err`"

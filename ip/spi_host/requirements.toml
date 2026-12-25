@@ -1,0 +1,46 @@
+# Copyright 2026 Mesoron
+# SPDX-License-Identifier: Apache-2.0
+# Requirements of io_spi: OpenTitan's spi_host behind our APB bridge.
+# Sources: OpenTitan at commit 96f90ea5, hw/ip/spi_host/doc (Apache-2.0).
+
+[[req]]
+id = "SPI-001"
+text = "A transmit command of COMMAND.LEN + 1 bytes sends the TXDATA bytes on sd[0] while csb is low, most significant bit first, least significant byte of a word first, one bit per sck period of 2 x (CONFIGOPTS.CLKDIV + 1) cycles, sampled on the rising edge (CPOL = CPHA = 0); afterwards STATUS shows the host idle and the transmit FIFO empty."
+source = "OpenTitan spi_host, registers.md (CONFIGOPTS.CLKDIV, COMMAND.LEN), programmers_guide.md (ByteOrder 1: the LSB is transmitted first), commit 96f90ea5"
+verify = ["test:transmit", "test:fifo_fill", "test:tx_fifo_patterns"]
+
+[[req]]
+id = "SPI-002"
+text = "A receive command stores the bits on sd[1] as RXDATA words; STATUS.RXQD counts them and RXEMPTY is set once read."
+source = "OpenTitan spi_host, registers.md (RXDATA, STATUS), commit 96f90ea5"
+verify = ["test:receive", "test:fifo_fill", "test:rx_fifo_quad"]
+
+[[req]]
+id = "SPI-003"
+text = "With CONFIGOPTS.CPOL set, sck idles high from the next command on; the clock divider sets the sck period."
+source = "OpenTitan spi_host, registers.md (CONFIGOPTS), commit 96f90ea5"
+verify = ["test:clock_polarity"]
+
+[[req]]
+id = "SPI-004"
+text = "A command asking for bidirectional transfer at dual speed sets ERROR_STATUS.CMDINVAL and the error interrupt and starts no transfer."
+source = '''OpenTitan spi_host, registers.md (ERROR_STATUS.CMDINVAL: "a request for bidirectional data transfer at dual or quad speed"), commit 96f90ea5'''
+verify = ["test:invalid_command", "test:sw_reset_and_errors"]
+
+[[req]]
+id = "SPI-005"
+text = "Register access through APB: every access ends with `pready` in its third cycle; after reset CONTROL 0x7F (receive watermark), CONFIGOPTS 0, STATUS with BYTEORDER, RXEMPTY and TXEMPTY set, chip select inactive; an access outside the register map ends with `pslverr` and changes nothing."
+source = "Mesoron (apb2tlul); registers.md (reset values)"
+verify = ["test:reset_values", "test:bus_errors", "test:sw_reset_and_errors"]
+
+[[req]]
+id = "SPI-006"
+text = "Without a hardware fault `err` is never raised."
+source = "Mesoron library"
+verify = ["test:reset_values", "test:transmit", "test:receive", "test:bus_errors", "test:fifo_fill", "test:sw_reset_and_errors", "test:tx_fifo_patterns", "test:rx_fifo_quad"]
+
+[[req]]
+id = "SPI-007"
+text = "Segments and stalls: with CONFIGOPTS.CPHA set, data changes on the leading sck edge and is sampled on the trailing one, the first edge waits for CSNLEAD; a command queued before its data stalls the host (STATUS.TXSTALL, ACTIVE) until TXDATA is written; COMMAND.CSAAT keeps csb low into the next segment; a dual-speed read drives no sd line and fills an RXDATA word least significant byte first, its unused bytes 0; a read of an empty RXDATA sets ERROR_STATUS.UNDERFLOW and the error interrupt; EVENT_ENABLE.IDLE raises the spi_event interrupt when the host is idle."
+source = "OpenTitan SPI host, theory_of_operation.md and registers.md (CONFIGOPTS, COMMAND, STATUS, ERROR_STATUS, EVENT_ENABLE), commit 96f90ea5"
+verify = ["test:segments"]

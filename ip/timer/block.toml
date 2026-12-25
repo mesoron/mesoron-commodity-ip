@@ -1,0 +1,113 @@
+# Copyright 2026 Mesoron
+# SPDX-License-Identifier: Apache-2.0
+# io_timer: the block's description, read by runner/run.py.
+name = "io_timer"
+top = "io_timer"
+description = "OpenTitan's timer rv_timer: one hart, a 64-bit counter `mtime` advanced by CFG0.step every CFG0.prescale + 1 cycles, one 64-bit comparator raising the interrupt while mtime >= mtimecmp (third_party/opentitan, commit 96f90ea5, Apache-2.0, unchanged), reached through our APB bridge apb2tlul (bridge/). `err` reports the bus-integrity alert (acknowledged here), a malformed alert pair, or a wrong response code. A cycle model (model.py, written from that documentation, with the cycle timing taken from the RTL) is the reference; the tests check the pins and registers against the documentation at that commit (hw/ip/rv_timer/doc)."
+rtl = ["../../third_party/opentitan/rtl/prim_xnor2.sv", "../../third_party/opentitan/rtl/prim_sec_anchor_buf.sv", "../../third_party/opentitan/rtl/prim_sec_anchor_flop.sv", "../../third_party/opentitan/rtl/prim_diff_decode.sv", "../../third_party/opentitan/rtl/prim_secded_inv_39_32_dec.sv", "../../third_party/opentitan/rtl/prim_secded_inv_64_57_dec.sv", "../../third_party/opentitan/rtl/tlul_data_integ_enc.sv", "../../third_party/opentitan/rtl/prim_onehot_check.sv", "../../third_party/opentitan/rtl/prim_alert_sender.sv", "../../third_party/opentitan/rtl/prim_util_pkg.sv", "../../third_party/opentitan/rtl/prim_intr_hw.sv", "../../third_party/opentitan/rtl/tlul_data_integ_dec.sv", "../../third_party/opentitan/rtl/prim_subreg_arb.sv", "../../third_party/opentitan/rtl/prim_secded_pkg.sv", "../../third_party/opentitan/rtl/timer_core.sv", "../../third_party/opentitan/rtl/tlul_err.sv", "../../third_party/opentitan/rtl/prim_buf.sv", "../../third_party/opentitan/rtl/prim_flop.sv", "../../third_party/opentitan/rtl/tlul_rsp_intg_gen.sv", "../../third_party/opentitan/rtl/tlul_adapter_reg.sv", "../../third_party/opentitan/rtl/tlul_cmd_intg_chk.sv", "../../third_party/opentitan/rtl/prim_subreg.sv", "../../third_party/opentitan/rtl/prim_subreg_ext.sv", "../../third_party/opentitan/rtl/prim_subreg_pkg.sv", "../../third_party/opentitan/rtl/prim_reg_we_check.sv", "../../third_party/opentitan/rtl/prim_mubi_pkg.sv", "../../third_party/opentitan/rtl/prim_secded_inv_64_57_enc.sv", "../../third_party/opentitan/rtl/top_pkg.sv", "../../third_party/opentitan/rtl/rv_timer_reg_top.sv", "../../third_party/opentitan/rtl/rv_timer_reg_pkg.sv", "../../third_party/opentitan/rtl/prim_secded_inv_39_32_enc.sv", "../../third_party/opentitan/rtl/prim_alert_pkg.sv", "../../third_party/opentitan/rtl/rv_timer.sv", "../../third_party/opentitan/rtl/tlul_cmd_intg_gen.sv", "../../third_party/opentitan/rtl/tlul_pkg.sv", "../../third_party/opentitan/rtl/tlul_rsp_intg_chk.sv", "../../third_party/opentitan/rtl/top_racl_pkg.sv", "../../bridge/apb2tlul.sv", "rtl/io_timer.sv"]
+defines = ["SYNTHESIS"]
+include_dirs = ["../../third_party/opentitan/rtl"]
+clock = "clk"
+reset = "rst_n"
+reset_active = 0
+alarms = ["err"]
+notes = [
+  "OpenTitan's RTL (third_party/opentitan, commit 96f90ea5) is used unchanged; it comes without functional-safety work products.",
+  "The OpenTitan blocks use an asynchronous active-low reset: release it synchronously to the clock.",
+  "Plain peripheral without safety mechanisms: the datapath and FIFOs carry no protection of their own; only the register bus is checked (OpenTitan's integrity codes).",
+  "APB: the requester drops `psel` in the cycle after `pready`; an access takes three cycles (setup, one wait, ready).",
+  "`err` is a bus-integrity alarm (level) for the integrator to connect.",
+]
+
+[[port]]
+name = "psel"
+desc = "APB select: an access to the timer's registers is under way"
+dir = "in"
+width = 1
+[[port]]
+name = "penable"
+desc = "APB enable: the access phase (second and later cycles of an access)"
+dir = "in"
+width = 1
+[[port]]
+name = "pwrite"
+desc = "APB direction: 1 write, 0 read"
+dir = "in"
+width = 1
+[[port]]
+name = "paddr"
+desc = "APB byte address of the register (OpenTitan's map, 0x000-0x11C, word aligned)"
+dir = "in"
+width = 9
+[[port]]
+name = "pwdata"
+desc = "APB write data"
+dir = "in"
+width = 32
+[[port]]
+name = "prdata"
+desc = "APB read data, valid with `pready` (all ones for a write or an error response)"
+dir = "out"
+width = 32
+[[port]]
+name = "pready"
+desc = "APB ready: the access ends in this cycle (the third cycle of every access)"
+dir = "out"
+width = 1
+[[port]]
+name = "pslverr"
+desc = "APB error with `pready`: no register at the address, or a misaligned address"
+dir = "out"
+width = 1
+[[port]]
+name = "irq"
+desc = "the timer interrupt: INTR_STATE0 & INTR_ENABLE0, registered (mtime >= mtimecmp)"
+dir = "out"
+width = 1
+[[port]]
+name = "err"
+desc = "the bus-integrity alert, a malformed alert pair or a wrong response code (a hardware fault), level"
+dir = "out"
+width = 1
+
+[[op]]
+name = "Register read"
+when = "`psel` = 1, `pwrite` = 0 (setup), then `penable` = 1 for two cycles"
+response = "`prdata` = the register's value sampled in the setup cycle, with `pready` in the third cycle (TMR-004)"
+latency = "3 cycles"
+errors = "`pslverr` for an address with no register or not word-aligned (TMR-004)"
+
+[[op]]
+name = "Configure and start"
+when = "writes to CFG0 (prescale 11:0, step 23:16), TIMER_V_*, COMPARE_*, INTR_ENABLE0, then CTRL.active = 1"
+response = "the registers take the values at the end of the setup cycle; the tick counter runs from 0"
+latency = "1 cycle after the setup cycle"
+errors = "–"
+
+[[op]]
+name = "Count"
+when = "CTRL.active = 1"
+response = "mtime += step once every prescale + 1 cycles, the first tick prescale + 1 cycles after activation (TMR-001); with CTRL.active = 0 mtime holds (TMR-003)"
+latency = "prescale + 1 cycles a tick"
+errors = "–"
+
+[[op]]
+name = "Expire"
+when = "CTRL.active = 1 and mtime >= mtimecmp"
+response = "INTR_STATE0 is set every cycle it holds; `irq` = INTR_STATE0 & INTR_ENABLE0 (TMR-002)"
+latency = "INTR_STATE0 1 cycle, `irq` 2 cycles after mtime reaches mtimecmp"
+errors = "–"
+
+[[op]]
+name = "Acknowledge"
+when = "a write to COMPARE_LOWER0_0 / COMPARE_UPPER0_0 (a new deadline), or a write of 1 to INTR_STATE0"
+response = "INTR_STATE0 clears (the compare write clears it one cycle after its setup cycle); it is set again while mtime >= mtimecmp; `irq` falls one cycle later (TMR-002)"
+latency = "2-3 cycles after the setup cycle"
+errors = "–"
+
+[[op]]
+name = "Integrity alarm"
+when = "a hardware fault: a bad command or response integrity code, a register write enable not one-hot, or a malformed alert pair"
+response = "`err` = 1 (TMR-005: never without a fault)"
+latency = "the cycle of the fault"
+errors = "`err`"

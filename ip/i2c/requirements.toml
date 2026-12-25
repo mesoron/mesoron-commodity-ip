@@ -1,0 +1,58 @@
+# Copyright 2026 Mesoron
+# SPDX-License-Identifier: Apache-2.0
+# Requirements of io_i2c: OpenTitan's i2c behind our APB bridge.
+# Sources: OpenTitan at commit 96f90ea5, hw/ip/i2c/doc (Apache-2.0).
+
+[[req]]
+id = "IIC-001"
+text = "The controller sends what the format FIFO (FDATA) holds: a START, the address byte, the data bytes, a STOP, at the timing set in TIMING0-TIMING4, and releases both lines afterwards."
+source = "OpenTitan i2c, theory_of_operation.md (controller module), registers.md (FDATA, TIMING0-4), commit 96f90ea5"
+verify = ["test:write_to_own_target"]
+
+[[req]]
+id = "IIC-002"
+text = "The target acknowledges its address (TARGET_ID, address and mask) and stores the address byte, marked as following a START, and the data bytes in the ACQ FIFO in order."
+source = "OpenTitan i2c, theory_of_operation.md (target module), registers.md (TARGET_ID, ACQDATA), commit 96f90ea5"
+verify = ["test:write_to_own_target"]
+
+[[req]]
+id = "IIC-003"
+text = "A controller read of one byte (FDATA.READB) from the block's own target returns the byte the target was given in TXDATA, in RDATA."
+source = "OpenTitan i2c, registers.md (FDATA.READB, TXDATA, RDATA), commit 96f90ea5"
+verify = ["test:read_from_own_target", "test:read_two_bytes"]
+
+[[req]]
+id = "IIC-004"
+text = "An address that no target acknowledges halts the controller: INTR_STATE.CONTROLLER_HALT and its interrupt line rise and CONTROLLER_EVENTS records the NACK."
+source = "OpenTitan i2c, theory_of_operation.md (controller halt on an unexpected NACK), registers.md (CONTROLLER_EVENTS), commit 96f90ea5"
+verify = ["test:nack_halts", "test:nack_then_stop"]
+
+[[req]]
+id = "IIC-005"
+text = "Register access through APB: every access ends with `pready` in its third cycle; after reset CTRL 0, STATUS with FMTEMPTY, HOSTIDLE, TARGETIDLE, RXEMPTY, TXEMPTY and ACQEMPTY set, the FIFOs empty and both lines released; the whole 7-bit address space is mapped."
+source = "Mesoron (apb2tlul); registers.md (reset values)"
+verify = ["test:reset_values", "test:last_register"]
+
+[[req]]
+id = "IIC-006"
+text = "Without a hardware fault `err` is never raised."
+source = "Mesoron library"
+verify = ["test:reset_values", "test:write_to_own_target", "test:read_from_own_target", "test:nack_halts", "test:last_register", "test:read_two_bytes", "test:nack_then_stop"]
+
+[[req]]
+id = "IIC-007"
+text = "A controller read of R bytes (FDATA.READB) ACKs all but the last byte, which it NACKs, and the target's ACQ FIFO records the read address after START and then the STOP; cmd_complete rises at the STOP; INTR_STATE event bits clear on writing 1 and INTR_TEST sets them; FIFO_CTRL resets empty their FIFO; after an unexpected NACK, clearing CTRL.ENABLEHOST and CONTROLLER_EVENTS makes the controller end the transaction with a STOP and release both lines."
+source = "OpenTitan i2c, theory_of_operation.md (READB, RCONT, target ACQ FIFO, cmd_complete, controller halt and how to end the transaction), registers.md (INTR_STATE, INTR_TEST, FIFO_CTRL), commit 96f90ea5"
+verify = ["test:read_two_bytes", "test:nack_then_stop"]
+
+[[req]]
+id = "IIC-008"
+text = "With the controller and the target disabled, the format FIFO and the TX FIFO each take 64 entries and send nothing; FIFO_CTRL.FMTRST and TXRST empty them; fmt_threshold is set while FMTLVL < FMT_THRESH and tx_threshold while TXLVL < TX_THRESH (status type), with their interrupt lines when enabled."
+source = "OpenTitan i2c registers.md and theory_of_operation.md at commit 96f90ea5 (FifoDepth 64; HOST_FIFO_CONFIG, TARGET_FIFO_CONFIG, FIFO_CTRL)"
+verify = ["test:fifo_fill_reset"]
+
+[[req]]
+id = "IIC-009"
+text = "A controller read of 64 bytes (FDATA.READB, R = 64) from the block's own target returns the 64 bytes of the target's TX FIFO in order in RDATA (the RX FIFO full, RXLVL 64); rx_threshold is set while RXLVL > RX_THRESH; afterwards the TX FIFO is empty and the ACQ FIFO holds the read address after START and the STOP."
+source = "OpenTitan i2c theory_of_operation.md and registers.md at commit 96f90ea5 (FifoDepth 64; FDATA.READB, HOST_FIFO_CONFIG.RX_THRESH)"
+verify = ["test:bulk_read_own_target"]

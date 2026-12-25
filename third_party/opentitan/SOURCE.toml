@@ -1,0 +1,503 @@
+# Provenance of the files in this folder (kept unchanged; each file's SHA-256 below). Files are kept byte for byte as downloaded.
+project = "OpenTitan"
+url = "https://github.com/lowRISC/opentitan"
+commit = "96f90ea5ed3ecead5a32ecdb1dfc6349aa340586"
+commit_date = "2026-11-27T08:30:31Z"
+downloaded = "2026-12-03"
+licence = "Apache-2.0"
+licence_read_in = ["LICENSE (Apache License, Version 2.0, January 2004)", "SPDX-License-Identifier: Apache-2.0 in the header of each of the 97 files taken"]
+copyright = "lowRISC contributors (OpenTitan project)"
+notice_file = "none in the repository root at this commit was taken; the copyright lines in the file headers are kept"
+changes = "none; files from several upstream folders are kept side by side in rtl/ (no name collides)"
+purpose = "UART, SPI host, I2C, GPIO and timer, with the TileLink-UL host-side integrity cells used by the APB bridge (bridge/apb2tlul.sv)"
+set = "the file closure of uart, spi_host, i2c, gpio and rv_timer as elaborated by slang at this commit, plus the include files they use, tlul_cmd_intg_gen, tlul_rsp_intg_chk, and prim_xnor2 (used by the alert sender in synchronous mode)"
+
+[[file]]
+path = "LICENSE"
+from = "LICENSE"
+sha256 = "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+
+[[file]]
+path = "rtl/i2c_bus_monitor.sv"
+from = "hw/ip/i2c/rtl/i2c_bus_monitor.sv"
+sha256 = "394286f0cdee7779b2570991cb1f7da972ab930c8d2e9e52bae5fbd0fd9128b4"
+
+[[file]]
+path = "rtl/i2c_controller_fsm.sv"
+from = "hw/ip/i2c/rtl/i2c_controller_fsm.sv"
+sha256 = "0da13b6d8185c7bd6c3949f6c28e073292c1682fd1cc10f83457f6285fd16b1a"
+
+[[file]]
+path = "rtl/i2c_core.sv"
+from = "hw/ip/i2c/rtl/i2c_core.sv"
+sha256 = "7ce48e9c6c76fe4835697e55a4aa14e69d7e18dab0acb7a63854e5b37c017476"
+
+[[file]]
+path = "rtl/i2c_fifos.sv"
+from = "hw/ip/i2c/rtl/i2c_fifos.sv"
+sha256 = "34959635e329f6fd835686bbed8bb2ccc752a2148871829744c6d694b49e3923"
+
+[[file]]
+path = "rtl/i2c_fifo_sync_sram_adapter.sv"
+from = "hw/ip/i2c/rtl/i2c_fifo_sync_sram_adapter.sv"
+sha256 = "b5baf696f3077c91070226f3096d8225e3164e8187830de2540bd1e96ec23e20"
+
+[[file]]
+path = "rtl/i2c_pkg.sv"
+from = "hw/ip/i2c/rtl/i2c_pkg.sv"
+sha256 = "5dee776e2d3aa96c8f9b53509103f12b3050818f948b04a2145d0fea26bc3035"
+
+[[file]]
+path = "rtl/i2c_reg_pkg.sv"
+from = "hw/ip/i2c/rtl/i2c_reg_pkg.sv"
+sha256 = "d01e89397df8d8a452c216ad6a03d68e266fa9774a1c99380edb4d54b6f45af9"
+
+[[file]]
+path = "rtl/i2c_reg_top.sv"
+from = "hw/ip/i2c/rtl/i2c_reg_top.sv"
+sha256 = "293e52183d1c3b1479087e9b6295c7a2c08b34cdab4ff0b0b5c8ae25f117c4bf"
+
+[[file]]
+path = "rtl/i2c.sv"
+from = "hw/ip/i2c/rtl/i2c.sv"
+sha256 = "44f0f0aaca5e6bf67bcab1dea46783c7c0fc1c266b4c1d6202e798abf150d33c"
+
+[[file]]
+path = "rtl/i2c_target_fsm.sv"
+from = "hw/ip/i2c/rtl/i2c_target_fsm.sv"
+sha256 = "60ac3a260ef8b972d0e320710995cee70b0f97cbcf4904ac002332178adbbb08"
+
+[[file]]
+path = "rtl/prim_buf.sv"
+from = "hw/ip/prim_generic/rtl/prim_buf.sv"
+sha256 = "4eab11951a0016aa912b65f74c37334ad106a72b768cd6df37374c2fd5c83e9e"
+
+[[file]]
+path = "rtl/prim_flop_2sync.sv"
+from = "hw/ip/prim_generic/rtl/prim_flop_2sync.sv"
+sha256 = "5780aef67607c161eb8a4b3326757af5b416eb5337aef0afc457fdebf2891c53"
+
+[[file]]
+path = "rtl/prim_flop_en.sv"
+from = "hw/ip/prim_generic/rtl/prim_flop_en.sv"
+sha256 = "6d0657cb041602b8ae23d321494aa331271e36f36df512484e44954827bd5c4d"
+
+[[file]]
+path = "rtl/prim_flop.sv"
+from = "hw/ip/prim_generic/rtl/prim_flop.sv"
+sha256 = "fb37474bc9fd82e648f7fda5f935d83f0f9269fe9193e82a8d47e458151460a8"
+
+[[file]]
+path = "rtl/prim_ram_1p_pkg.sv"
+from = "hw/ip/prim_generic/rtl/prim_ram_1p_pkg.sv"
+sha256 = "2dddf0db09a8514c043600a8f1f26971a3004524b6ee3b043bc16dab24ee9756"
+
+[[file]]
+path = "rtl/prim_ram_1p.sv"
+from = "hw/ip/prim_generic/rtl/prim_ram_1p.sv"
+sha256 = "929616b4857236e6337a53adea525793b78ca642e2a7240461c6bf5078f9be63"
+
+[[file]]
+path = "rtl/prim_xnor2.sv"
+from = "hw/ip/prim_generic/rtl/prim_xnor2.sv"
+sha256 = "4b912dc805fb592cae5e9ebce94e21046ddbdce4ea06e210ebc3b609172959be"
+
+[[file]]
+path = "rtl/prim_alert_pkg.sv"
+from = "hw/ip/prim/rtl/prim_alert_pkg.sv"
+sha256 = "32d9e1647d61bab570c41c5d61b7464c29925c9d38f03d0648b626e8ce42c1f4"
+
+[[file]]
+path = "rtl/prim_alert_sender.sv"
+from = "hw/ip/prim/rtl/prim_alert_sender.sv"
+sha256 = "288561001fd344dffb0d935cf85de264ca16e1296f1f30fdc8386659a9683b98"
+
+[[file]]
+path = "rtl/prim_arbiter_tree.sv"
+from = "hw/ip/prim/rtl/prim_arbiter_tree.sv"
+sha256 = "cad891e0479a377896ecbcddaf6dd7d5b9aa6e5b18ba23654b61795fcf3083e1"
+
+[[file]]
+path = "rtl/prim_assert_dummy_macros.svh"
+from = "hw/ip/prim/rtl/prim_assert_dummy_macros.svh"
+sha256 = "cac4a930105da662547de873f0b80246074fb22df9a398663e1c8ac3e7998218"
+
+[[file]]
+path = "rtl/prim_assert_sec_cm.svh"
+from = "hw/ip/prim/rtl/prim_assert_sec_cm.svh"
+sha256 = "25db89fe5f250c1bcbd808d0b4808206b9e85ac337b26e4ebb23f2ad569e1a13"
+
+[[file]]
+path = "rtl/prim_assert_standard_macros.svh"
+from = "hw/ip/prim/rtl/prim_assert_standard_macros.svh"
+sha256 = "4835706249e017eae999256ea807c526a39a49729196fc0aa18bb8818de86ab6"
+
+[[file]]
+path = "rtl/prim_assert.sv"
+from = "hw/ip/prim/rtl/prim_assert.sv"
+sha256 = "d717d5dbcba3b5aa8a731ef9f8af18b036b49edef282f0a43a51f5ad2dd9bb40"
+
+[[file]]
+path = "rtl/prim_assert_yosys_macros.svh"
+from = "hw/ip/prim/rtl/prim_assert_yosys_macros.svh"
+sha256 = "d1fd8c350785a7c6d8cccc0b0c385392b71575397e7dc58c70f07716c8f9f3a3"
+
+[[file]]
+path = "rtl/prim_diff_decode.sv"
+from = "hw/ip/prim/rtl/prim_diff_decode.sv"
+sha256 = "e3ed6f83329589eed061c893d8b9ad1e00e975e23e9347ed31f68b50f0822d6d"
+
+[[file]]
+path = "rtl/prim_fifo_assert.svh"
+from = "hw/ip/prim/rtl/prim_fifo_assert.svh"
+sha256 = "4d695096c6582de1e723474e06ca002d3aa2cc87f85e9ffd25bb8c8275ff6118"
+
+[[file]]
+path = "rtl/prim_fifo_sync_cnt.sv"
+from = "hw/ip/prim/rtl/prim_fifo_sync_cnt.sv"
+sha256 = "33b87939c31a6d71ccd2fe005e5a5dcaaeb343990f9425568cb8686def9f4fb7"
+
+[[file]]
+path = "rtl/prim_fifo_sync.sv"
+from = "hw/ip/prim/rtl/prim_fifo_sync.sv"
+sha256 = "2655befe56a70ee672c2f1259a82ef2beb2adf429ed0405bcf26bea7c4de3630"
+
+[[file]]
+path = "rtl/prim_filter_ctr.sv"
+from = "hw/ip/prim/rtl/prim_filter_ctr.sv"
+sha256 = "770a3ae13dc5fc389cb0ab513ab2becc9f1521ea83f55ce4eb517c77b1a7dfde"
+
+[[file]]
+path = "rtl/prim_flop_macros.sv"
+from = "hw/ip/prim/rtl/prim_flop_macros.sv"
+sha256 = "2e8e6c2ee484899ae5d0020eaf0c9732c31537c60c30cb2a0a0acd2e92baee03"
+
+[[file]]
+path = "rtl/prim_intr_hw.sv"
+from = "hw/ip/prim/rtl/prim_intr_hw.sv"
+sha256 = "2fb312f9db786982dd4c2bb656f9ba7862637b045dd704ea128a4ce6a4a1f8bc"
+
+[[file]]
+path = "rtl/prim_mubi_pkg.sv"
+from = "hw/ip/prim/rtl/prim_mubi_pkg.sv"
+sha256 = "11a2f1a16ddaf750d859c95e07fc48c54743fe6ad3b5c5eabe2e14a51d9fb1af"
+
+[[file]]
+path = "rtl/prim_onehot_check.sv"
+from = "hw/ip/prim/rtl/prim_onehot_check.sv"
+sha256 = "97aefa2e7ebd26e12ea9fc691908a62315e2135bdbb127f3c3d640eeb15096ca"
+
+[[file]]
+path = "rtl/prim_packer_fifo.sv"
+from = "hw/ip/prim/rtl/prim_packer_fifo.sv"
+sha256 = "99aeb7564474111dc6662488c9f4ca6b788723e449b128d08ac54f8fc2da5cd2"
+
+[[file]]
+path = "rtl/prim_ram_1p_adv.sv"
+from = "hw/ip/prim/rtl/prim_ram_1p_adv.sv"
+sha256 = "061419332366621648121206740d274f1239b59c12a3fa4b9c78f5d233d1f379"
+
+[[file]]
+path = "rtl/prim_reg_we_check.sv"
+from = "hw/ip/prim/rtl/prim_reg_we_check.sv"
+sha256 = "efd2fb4ee003e1715df236726f50f4237a743cb0057d28a5ea8e3745f5aeb405"
+
+[[file]]
+path = "rtl/prim_sec_anchor_buf.sv"
+from = "hw/ip/prim/rtl/prim_sec_anchor_buf.sv"
+sha256 = "c413cad04e3ce83cb8e3987d026b4776ed6537e123751fe20beccfd87241daf0"
+
+[[file]]
+path = "rtl/prim_sec_anchor_flop.sv"
+from = "hw/ip/prim/rtl/prim_sec_anchor_flop.sv"
+sha256 = "4adde6e6048b3f7e739c0e8c0156eb9a2004b65e0632b74528a967728f666f47"
+
+[[file]]
+path = "rtl/prim_secded_inv_39_32_dec.sv"
+from = "hw/ip/prim/rtl/prim_secded_inv_39_32_dec.sv"
+sha256 = "04359a3170300c16bd8da489025f8bf9e9a47057097154bad4a58b0c3dc95ce3"
+
+[[file]]
+path = "rtl/prim_secded_inv_39_32_enc.sv"
+from = "hw/ip/prim/rtl/prim_secded_inv_39_32_enc.sv"
+sha256 = "e509c07a2bff0940e9472c9d81662e5bb5d2bd38e1f1eb085333669cc6fce88c"
+
+[[file]]
+path = "rtl/prim_secded_inv_64_57_dec.sv"
+from = "hw/ip/prim/rtl/prim_secded_inv_64_57_dec.sv"
+sha256 = "620150185cf885b5b9fe990e07d8ec963d604b8fef13144514ef97d88811d44a"
+
+[[file]]
+path = "rtl/prim_secded_inv_64_57_enc.sv"
+from = "hw/ip/prim/rtl/prim_secded_inv_64_57_enc.sv"
+sha256 = "161e803ff13c84ce5ceedfe020491481f7f37dd4c65e5de98f68c78d1f1d59bf"
+
+[[file]]
+path = "rtl/prim_secded_pkg.sv"
+from = "hw/ip/prim/rtl/prim_secded_pkg.sv"
+sha256 = "150ef0ca05e835a1b46ba96f4eeacf315395e018869f7a44d1f506ecba546e57"
+
+[[file]]
+path = "rtl/prim_subreg_arb.sv"
+from = "hw/ip/prim/rtl/prim_subreg_arb.sv"
+sha256 = "16530c91931e97b25e33334bfc5942fd254324189115f942585f26f56d8ae758"
+
+[[file]]
+path = "rtl/prim_subreg_ext.sv"
+from = "hw/ip/prim/rtl/prim_subreg_ext.sv"
+sha256 = "dc22ea14c164661970db2a76060fc54cbbe1d432534eaadce0caa8a3a2935ce5"
+
+[[file]]
+path = "rtl/prim_subreg_pkg.sv"
+from = "hw/ip/prim/rtl/prim_subreg_pkg.sv"
+sha256 = "a38c3243535348fb4b0e5d233c0baa89eea3588b976d8bb050c7de4a2fd09bf0"
+
+[[file]]
+path = "rtl/prim_subreg.sv"
+from = "hw/ip/prim/rtl/prim_subreg.sv"
+sha256 = "200e9213932ab3ac02015dfbd620b878eebaaf81d9861f0d2390c9c2ea4fc498"
+
+[[file]]
+path = "rtl/prim_util_memload.svh"
+from = "hw/ip/prim/rtl/prim_util_memload.svh"
+sha256 = "9484798c23f4f441e9e454677429af14bcefcad2d10f74d099acbe4b39475da3"
+
+[[file]]
+path = "rtl/prim_util_pkg.sv"
+from = "hw/ip/prim/rtl/prim_util_pkg.sv"
+sha256 = "12ec73502dc8115cf1e6051f10cba6fc73259f066581722d9d895d1e634676b2"
+
+[[file]]
+path = "rtl/rv_timer_reg_pkg.sv"
+from = "hw/ip/rv_timer/rtl/rv_timer_reg_pkg.sv"
+sha256 = "68423ea3148d096638ea815d7077929f82ca019cdaa8b0fc2eeb75fe499ed453"
+
+[[file]]
+path = "rtl/rv_timer_reg_top.sv"
+from = "hw/ip/rv_timer/rtl/rv_timer_reg_top.sv"
+sha256 = "505e6a69a90712a3d31e0af89e279070832f0884f4e3c7e1c882b383a99eea14"
+
+[[file]]
+path = "rtl/rv_timer.sv"
+from = "hw/ip/rv_timer/rtl/rv_timer.sv"
+sha256 = "24b5d04b0528290b3d36a1b6050b13c1d9769a8f01306450e4c4de6a2ad78404"
+
+[[file]]
+path = "rtl/timer_core.sv"
+from = "hw/ip/rv_timer/rtl/timer_core.sv"
+sha256 = "9ebebe1c5517edbba276c25e7594a43ae11588a5627c0e070fe6b927c6944644"
+
+[[file]]
+path = "rtl/spi_device_pkg.sv"
+from = "hw/ip/spi_device/rtl/spi_device_pkg.sv"
+sha256 = "9e95fb22e375da6f36c8f3331f751830a22f271a4115bc92584eaf9b350e5a81"
+
+[[file]]
+path = "rtl/spi_device_reg_pkg.sv"
+from = "hw/ip/spi_device/rtl/spi_device_reg_pkg.sv"
+sha256 = "4a0c320a1ed854e7151c46576b135d1ca4d76f88de7698a3bb6045419ed45a51"
+
+[[file]]
+path = "rtl/spi_host_byte_merge.sv"
+from = "hw/ip/spi_host/rtl/spi_host_byte_merge.sv"
+sha256 = "68b2c02faa5893399cfa5c48151c67a1d251da1bfe553d2c09674dce8ecf2431"
+
+[[file]]
+path = "rtl/spi_host_byte_select.sv"
+from = "hw/ip/spi_host/rtl/spi_host_byte_select.sv"
+sha256 = "8fe85d2fb05aaa0abbc7742c3e136ab5e7af9143ddfdb902beaf67f6f3121b97"
+
+[[file]]
+path = "rtl/spi_host_cmd_pkg.sv"
+from = "hw/ip/spi_host/rtl/spi_host_cmd_pkg.sv"
+sha256 = "a9a44c9cc067c6b0904cfff2f3056b9312a475518be32e36efe0c8a951e1af8d"
+
+[[file]]
+path = "rtl/spi_host_command_queue.sv"
+from = "hw/ip/spi_host/rtl/spi_host_command_queue.sv"
+sha256 = "c91fd4aad8cd2bade7dd4e4010aeaa6fe4ad7b0a4fbf6b46f8b0e2d9690281ea"
+
+[[file]]
+path = "rtl/spi_host_core.sv"
+from = "hw/ip/spi_host/rtl/spi_host_core.sv"
+sha256 = "dc89b9b63ba31a219eef38999e77ae01b8e361007ef1eaf99306d5e50c72cd7b"
+
+[[file]]
+path = "rtl/spi_host_data_fifos.sv"
+from = "hw/ip/spi_host/rtl/spi_host_data_fifos.sv"
+sha256 = "9dacf4e1bcb48c85aefc5e858a146974e88ee1a04599e1792bd456dfc9cb6860"
+
+[[file]]
+path = "rtl/spi_host_fsm.sv"
+from = "hw/ip/spi_host/rtl/spi_host_fsm.sv"
+sha256 = "a0139699cb9acf0a7507917897b6cb87ef211b41fb9229849d1cb88b667572bc"
+
+[[file]]
+path = "rtl/spi_host_reg_pkg.sv"
+from = "hw/ip/spi_host/rtl/spi_host_reg_pkg.sv"
+sha256 = "d34380feed72b8111a9cdd44fcaf34893f724c1d25aa70ebd0d1152c35086d19"
+
+[[file]]
+path = "rtl/spi_host_reg_top.sv"
+from = "hw/ip/spi_host/rtl/spi_host_reg_top.sv"
+sha256 = "31c6cbc9dab04d506ccddb3303a60cadbccf56c96c8d1e9662c11b5253b3e9d1"
+
+[[file]]
+path = "rtl/spi_host_shift_register.sv"
+from = "hw/ip/spi_host/rtl/spi_host_shift_register.sv"
+sha256 = "f6d914afa65eb118b8b676790f58b3c54bb34a828c54e81299ca7e96c46330e3"
+
+[[file]]
+path = "rtl/spi_host.sv"
+from = "hw/ip/spi_host/rtl/spi_host.sv"
+sha256 = "47afeb0e2de3a4f6bd553699727acdd1af0e15f5d275b26c353a724bb42dc844"
+
+[[file]]
+path = "rtl/spi_host_window.sv"
+from = "hw/ip/spi_host/rtl/spi_host_window.sv"
+sha256 = "1fdac5f75e14237f5d49edc9fc7d1cc0f9bb4b7bf101891ac8510d5caea40dd2"
+
+[[file]]
+path = "rtl/tlul_adapter_racl.sv"
+from = "hw/ip/tlul/rtl/tlul_adapter_racl.sv"
+sha256 = "fde13265646c27d04d5fe573a06e88278d199af4ab5f8326c9dd5fba5bbe27cf"
+
+[[file]]
+path = "rtl/tlul_adapter_reg_racl.sv"
+from = "hw/ip/tlul/rtl/tlul_adapter_reg_racl.sv"
+sha256 = "235245b729148c6f4fd6446dc3128b08f1d9a754ce36418da49671083e06c596"
+
+[[file]]
+path = "rtl/tlul_adapter_reg.sv"
+from = "hw/ip/tlul/rtl/tlul_adapter_reg.sv"
+sha256 = "6993b14697bc826c619793697ffaea382d4bba3775c23af3add25ad3914ef531"
+
+[[file]]
+path = "rtl/tlul_adapter_sram_racl.sv"
+from = "hw/ip/tlul/rtl/tlul_adapter_sram_racl.sv"
+sha256 = "e34917015ec2761ed361c9273259d0e1efb3787186340f3e9d112ffde8eb1490"
+
+[[file]]
+path = "rtl/tlul_adapter_sram.sv"
+from = "hw/ip/tlul/rtl/tlul_adapter_sram.sv"
+sha256 = "2743cec6c6f547c271965acfabacdb5873198256ff79a6b0b812d54e4288343b"
+
+[[file]]
+path = "rtl/tlul_cmd_intg_chk.sv"
+from = "hw/ip/tlul/rtl/tlul_cmd_intg_chk.sv"
+sha256 = "1b56b9fca7e0b8643110622f6e9d5e6d8bb263bec923a5836748ba3b6f7f76ad"
+
+[[file]]
+path = "rtl/tlul_cmd_intg_gen.sv"
+from = "hw/ip/tlul/rtl/tlul_cmd_intg_gen.sv"
+sha256 = "1b212e8f085ccc89d16b38e4731762165c11bad51cc275c356bd08f097e42518"
+
+[[file]]
+path = "rtl/tlul_data_integ_dec.sv"
+from = "hw/ip/tlul/rtl/tlul_data_integ_dec.sv"
+sha256 = "0df25d94c03bef617e6ef309375c2d40cbc27719a0696fb1119ca53c3a68d2cb"
+
+[[file]]
+path = "rtl/tlul_data_integ_enc.sv"
+from = "hw/ip/tlul/rtl/tlul_data_integ_enc.sv"
+sha256 = "28567bc5483eddcf20b51890bc82497f32728b6a46b134a43c01f7180a14c7a9"
+
+[[file]]
+path = "rtl/tlul_err_resp.sv"
+from = "hw/ip/tlul/rtl/tlul_err_resp.sv"
+sha256 = "5cff3d6a33502f36fb059cb6cf626cb154633afe0dc621bddd1c40e98544372a"
+
+[[file]]
+path = "rtl/tlul_err.sv"
+from = "hw/ip/tlul/rtl/tlul_err.sv"
+sha256 = "850cefc36e1a5c6f78161b8bf04786dc72138336a48edaf5ca92242690294462"
+
+[[file]]
+path = "rtl/tlul_fifo_sync.sv"
+from = "hw/ip/tlul/rtl/tlul_fifo_sync.sv"
+sha256 = "a3895f40bbbe0247cab57b22d52cf122b6e500a9e73d31a326cc89c8ccf4fafe"
+
+[[file]]
+path = "rtl/tlul_pkg.sv"
+from = "hw/ip/tlul/rtl/tlul_pkg.sv"
+sha256 = "a26274dd17824645eedac5160e01ed2ab422e04daefcde2306b167ee65c9833c"
+
+[[file]]
+path = "rtl/tlul_rsp_intg_chk.sv"
+from = "hw/ip/tlul/rtl/tlul_rsp_intg_chk.sv"
+sha256 = "2159ecd5b1c89222c8dd6b7e807ed5e05d2e052fa5c4b7feb5747180f39064b6"
+
+[[file]]
+path = "rtl/tlul_rsp_intg_gen.sv"
+from = "hw/ip/tlul/rtl/tlul_rsp_intg_gen.sv"
+sha256 = "673bce2f23ef8e60f95f96f14bb3a71de6e88d788e12f0b3e89bc7125ed7e145"
+
+[[file]]
+path = "rtl/tlul_socket_1n.sv"
+from = "hw/ip/tlul/rtl/tlul_socket_1n.sv"
+sha256 = "be19c91722dab2b5b6645281c16a59a2fbbbfbeca2518b12cacf3a07ab9aa2bf"
+
+[[file]]
+path = "rtl/tlul_sram_byte.sv"
+from = "hw/ip/tlul/rtl/tlul_sram_byte.sv"
+sha256 = "92fa68b5938372cda33a2a40cc0ad8710f6f0c7bd490a49fdb9daa4c8679d606"
+
+[[file]]
+path = "rtl/uart_core.sv"
+from = "hw/ip/uart/rtl/uart_core.sv"
+sha256 = "4df7acad038cdb06f81e4b7681ddf3b0bc091eb38dae63c385812f980c47d0be"
+
+[[file]]
+path = "rtl/uart_reg_pkg.sv"
+from = "hw/ip/uart/rtl/uart_reg_pkg.sv"
+sha256 = "1f0f1455efcfc6118d5253b98726fb5a41dbc351615865f33ff35da4b388c998"
+
+[[file]]
+path = "rtl/uart_reg_top.sv"
+from = "hw/ip/uart/rtl/uart_reg_top.sv"
+sha256 = "c9179923ad427ca0d81a4b421946b27b695a2d63d79e652dc63b5c819289a15a"
+
+[[file]]
+path = "rtl/uart_rx.sv"
+from = "hw/ip/uart/rtl/uart_rx.sv"
+sha256 = "08a72a3f045562eee419f42fe2abb4f68f3282b90bb0a6e268872fd39748782b"
+
+[[file]]
+path = "rtl/uart.sv"
+from = "hw/ip/uart/rtl/uart.sv"
+sha256 = "0f83bf2ab3d76be485924ea7c19bdd0436903f484f891f15c344e21fdd984032"
+
+[[file]]
+path = "rtl/uart_tx.sv"
+from = "hw/ip/uart/rtl/uart_tx.sv"
+sha256 = "1cd4f59b8a58bb8e99c2a24081aae093f6528ac1887abb7cb5f31b911f949241"
+
+[[file]]
+path = "rtl/gpio_pkg.sv"
+from = "hw/top_earlgrey/ip_autogen/gpio/rtl/gpio_pkg.sv"
+sha256 = "d6f0de9c7a51ce4e9ad4f2a9c07f02b9a02325ef76c5526ff97afd599a622ccf"
+
+[[file]]
+path = "rtl/gpio_reg_pkg.sv"
+from = "hw/top_earlgrey/ip_autogen/gpio/rtl/gpio_reg_pkg.sv"
+sha256 = "15bf9adc8d5f6e9506076ceff3ad78ca016d9f3e9c36d8a95d5989abb8db27be"
+
+[[file]]
+path = "rtl/gpio_reg_top.sv"
+from = "hw/top_earlgrey/ip_autogen/gpio/rtl/gpio_reg_top.sv"
+sha256 = "ef2042ce0f9fd6b27ac13d1382a896e21596a278946900efcb85679bd44e181f"
+
+[[file]]
+path = "rtl/gpio.sv"
+from = "hw/top_earlgrey/ip_autogen/gpio/rtl/gpio.sv"
+sha256 = "020d480130a8ce3f3d6485ff1bb65029e13134d0a39a6408334ed1008b68967a"
+
+[[file]]
+path = "rtl/top_racl_pkg.sv"
+from = "hw/top_earlgrey/rtl/autogen/top_racl_pkg.sv"
+sha256 = "fd932f944025a1ab8f064fc03afeaafdae4fce3f3c69d40083b3ef206bebaf7f"
+
+[[file]]
+path = "rtl/top_pkg.sv"
+from = "hw/top_earlgrey/rtl/top_pkg.sv"
+sha256 = "5f8a0e366b9e6f300dc58552e693342173b4e0a716221b583a2a55550785b55f"

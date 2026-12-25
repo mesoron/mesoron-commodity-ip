@@ -1,0 +1,58 @@
+# Copyright 2026 Mesoron
+# SPDX-License-Identifier: Apache-2.0
+# Requirements of io_uart: OpenTitan's UART behind our APB bridge.
+# Sources: OpenTitan at commit 96f90ea5, hw/ip/uart/doc/theory_of_operation.md and registers.md (Apache-2.0).
+
+[[req]]
+id = "UART-001"
+text = "With CTRL.TX set, each byte written to WDATA leaves on `tx` as a frame: a start bit 0, the 8 data bits least significant first, a stop bit 1; one bit lasts 16 x 2^16 / CTRL.NCO clock cycles (32 at NCO 0x8000, 64 at 0x4000)."
+source = "OpenTitan UART, theory_of_operation.md (frame; baud rate f_baud = f_pclk / 16 x NCO / 2^16), commit 96f90ea5"
+verify = ["test:line_tx", "test:bit_time", "test:txfifo_patterns"]
+
+[[req]]
+id = "UART-002"
+text = "With CTRL.PARITY_EN set, a parity bit follows the data bits: odd parity with CTRL.PARITY_ODD set, even parity otherwise."
+source = "OpenTitan UART, theory_of_operation.md, commit 96f90ea5"
+verify = ["test:parity_tx"]
+
+[[req]]
+id = "UART-003"
+text = "With CTRL.RX set, frames arriving on `rx` at the programmed rate are stored in the receive FIFO and read from RDATA in the order received; FIFO_STATUS.RXLVL counts the stored bytes and STATUS.RXEMPTY is set once all are read."
+source = "OpenTitan UART, theory_of_operation.md and registers.md, commit 96f90ea5"
+verify = ["test:line_rx", "test:fifo_fill"]
+
+[[req]]
+id = "UART-004"
+text = "A received frame whose stop bit is low sets INTR_STATE.RX_FRAME_ERR (and its interrupt line when enabled) and is not stored; with parity enabled, a frame with a wrong parity bit sets INTR_STATE.RX_PARITY_ERR and is not stored, while a following correct frame is."
+source = "OpenTitan UART, theory_of_operation.md (\"If the STOP bit is detected as high and the optional parity bit is correct the data byte is pushed into a 64-byte RX FIFO\"), commit 96f90ea5"
+verify = ["test:frame_error", "test:parity_error"]
+
+[[req]]
+id = "UART-005"
+text = "With CTRL.SLPBK set, bytes written to WDATA are received by the same UART and read back from RDATA in order."
+source = "OpenTitan UART, registers.md (CTRL.SLPBK, system loopback), commit 96f90ea5"
+verify = ["test:loopback", "test:fifo_fill"]
+
+[[req]]
+id = "UART-006"
+text = "Register access through APB: every access ends with `pready` in its third cycle (setup, one wait, ready); after reset CTRL, FIFO_STATUS, FIFO_CTRL and INTR_ENABLE read 0 and STATUS reads 0x3C (TXEMPTY, TXIDLE, RXIDLE, RXEMPTY); an access to an address outside the register map ends with `pslverr` and changes nothing."
+source = "Mesoron (the APB bridge apb2tlul); OpenTitan UART registers.md (reset values, register map), commit 96f90ea5"
+verify = ["test:reset_values", "test:bus_errors", "test:reg_patterns"]
+
+[[req]]
+id = "UART-007"
+text = "Without a hardware fault `err` is never raised, and `tx` stays at its idle level 1 while the transmitter is off."
+source = "Mesoron library"
+verify = ["test:reset_values", "test:line_tx", "test:line_rx", "test:loopback", "test:bus_errors", "test:fifo_fill", "test:txfifo_patterns"]
+
+[[req]]
+id = "UART-008"
+text = "The transmit FIFO holds 32 bytes: FIFO_STATUS.TXLVL counts them while the transmitter is off and nothing leaves on `tx`; FIFO_CTRL.TXRST and RXRST empty both FIFOs (levels 0, STATUS.TXEMPTY and RXEMPTY set)."
+source = "OpenTitan UART, registers.md (FIFO_CTRL, FIFO_STATUS) and uart_reg_pkg.sv (TxFifoDepth 32), commit 96f90ea5"
+verify = ["test:fifo_init", "test:fifo_fill", "test:txfifo_patterns"]
+
+[[req]]
+id = "UART-009"
+text = "Interrupts: rx_watermark is set while RXLVL reaches the FIFO_CTRL.RXILVL threshold (2 at RXILVL 1); rx_timeout after TIMEOUT_CTRL.VAL bit times with bytes waiting and no change; two consecutive all-zero frames with a low stop bit (a break, CTRL.RXBLVL 0) set rx_break_err and rx_frame_err and store nothing; tx_done when the last frame has left; INTR_TEST sets an event bit; writing 1 to INTR_STATE clears the event bits while the status bits (tx_watermark, rx_watermark, tx_empty) follow their condition; an enabled bit drives its `irq` line. OVRD.TXEN drives `tx` with OVRD.TXVAL; VAL holds the receiver's last 16 samples (all 1 on an idle line)."
+source = "OpenTitan UART, registers.md (INTR_STATE, INTR_TEST, FIFO_CTRL, TIMEOUT_CTRL, OVRD, VAL) and theory_of_operation.md (break, time-out), commit 96f90ea5"
+verify = ["test:interrupts", "test:reg_patterns"]

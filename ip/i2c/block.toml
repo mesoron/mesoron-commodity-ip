@@ -1,0 +1,147 @@
+# Copyright 2026 Mesoron
+# SPDX-License-Identifier: Apache-2.0
+# io_i2c: the block's description, read by runner/run.py.
+name = "io_i2c"
+top = "io_i2c"
+description = "OpenTitan's I2C: controller and target modules, format, receive, transmit and acquisition FIFOs, programmable timing, clock stretching, NACK handling, 15 interrupts (third_party/opentitan, commit 96f90ea5, Apache-2.0, unchanged), reached through our APB bridge apb2tlul (bridge/). `err` reports the bus-integrity alert (acknowledged here), a malformed alert pair, or a wrong response code. Reference: the cycle model model.py (bridge, registers, the four SRAM-backed FIFOs and their RAM arbiter, controller and target state machines, bus monitor, interrupts), written from the I2C documentation at that commit and the I2C specification, cycle timing settled from the RTL; the tests check the pins and registers against that documentation."
+rtl = ["../../third_party/opentitan/rtl/prim_xnor2.sv", "../../third_party/opentitan/rtl/prim_fifo_sync_cnt.sv", "../../third_party/opentitan/rtl/prim_sec_anchor_flop.sv", "../../third_party/opentitan/rtl/prim_sec_anchor_buf.sv", "../../third_party/opentitan/rtl/prim_ram_1p.sv", "../../third_party/opentitan/rtl/prim_fifo_sync.sv", "../../third_party/opentitan/rtl/prim_diff_decode.sv", "../../third_party/opentitan/rtl/prim_arbiter_tree.sv", "../../third_party/opentitan/rtl/prim_alert_sender.sv", "../../third_party/opentitan/rtl/i2c_fifo_sync_sram_adapter.sv", "../../third_party/opentitan/rtl/prim_ram_1p_adv.sv", "../../third_party/opentitan/rtl/prim_flop_2sync.sv", "../../third_party/opentitan/rtl/i2c_pkg.sv", "../../third_party/opentitan/rtl/i2c_fifos.sv", "../../third_party/opentitan/rtl/i2c_bus_monitor.sv", "../../third_party/opentitan/rtl/prim_intr_hw.sv", "../../third_party/opentitan/rtl/i2c_target_fsm.sv", "../../third_party/opentitan/rtl/prim_flop.sv", "../../third_party/opentitan/rtl/i2c_controller_fsm.sv", "../../third_party/opentitan/rtl/prim_secded_inv_39_32_dec.sv", "../../third_party/opentitan/rtl/tlul_err.sv", "../../third_party/opentitan/rtl/prim_subreg_ext.sv", "../../third_party/opentitan/rtl/prim_buf.sv", "../../third_party/opentitan/rtl/prim_subreg_arb.sv", "../../third_party/opentitan/rtl/tlul_data_integ_enc.sv", "../../third_party/opentitan/rtl/prim_onehot_check.sv", "../../third_party/opentitan/rtl/tlul_data_integ_dec.sv", "../../third_party/opentitan/rtl/tlul_rsp_intg_gen.sv", "../../third_party/opentitan/rtl/tlul_cmd_intg_chk.sv", "../../third_party/opentitan/rtl/tlul_adapter_reg.sv", "../../third_party/opentitan/rtl/prim_reg_we_check.sv", "../../third_party/opentitan/rtl/prim_subreg.sv", "../../third_party/opentitan/rtl/prim_subreg_pkg.sv", "../../third_party/opentitan/rtl/prim_util_pkg.sv", "../../third_party/opentitan/rtl/i2c_reg_pkg.sv", "../../third_party/opentitan/rtl/i2c_reg_top.sv", "../../third_party/opentitan/rtl/i2c_core.sv", "../../third_party/opentitan/rtl/prim_secded_inv_64_57_enc.sv", "../../third_party/opentitan/rtl/prim_secded_inv_39_32_enc.sv", "../../third_party/opentitan/rtl/prim_secded_inv_64_57_dec.sv", "../../third_party/opentitan/rtl/prim_secded_pkg.sv", "../../third_party/opentitan/rtl/prim_mubi_pkg.sv", "../../third_party/opentitan/rtl/top_pkg.sv", "../../third_party/opentitan/rtl/prim_ram_1p_pkg.sv", "../../third_party/opentitan/rtl/tlul_pkg.sv", "../../third_party/opentitan/rtl/tlul_cmd_intg_gen.sv", "../../third_party/opentitan/rtl/prim_alert_pkg.sv", "../../third_party/opentitan/rtl/i2c.sv", "../../third_party/opentitan/rtl/tlul_rsp_intg_chk.sv", "../../third_party/opentitan/rtl/top_racl_pkg.sv", "../../bridge/apb2tlul.sv", "rtl/io_i2c.sv"]
+defines = ["SYNTHESIS"]
+include_dirs = ["../../third_party/opentitan/rtl"]
+clock = "clk"
+reset = "rst_n"
+reset_active = 0
+alarms = ["err"]
+notes = [
+  "OpenTitan's RTL (third_party/opentitan, commit 96f90ea5) is used unchanged; it comes without functional-safety work products.",
+  "The OpenTitan blocks use an asynchronous active-low reset: release it synchronously to the clock.",
+  "Plain peripheral without safety mechanisms: the datapath and FIFOs carry no protection of their own; only the register bus is checked (OpenTitan's integrity codes).",
+  "APB: the requester drops `psel` in the cycle after `pready`; an access takes three cycles (setup, one wait, ready).",
+  "`err` is a bus-integrity alarm (level) for the integrator to connect.",
+]
+
+[[port]]
+name = "psel"
+desc = "APB select: an access to this block (setup cycle, then access phase)"
+dir = "in"
+width = 1
+[[port]]
+name = "penable"
+desc = "APB enable: the access phase (second and later cycles of an access)"
+dir = "in"
+width = 1
+[[port]]
+name = "pwrite"
+desc = "APB direction: 1 write, 0 read"
+dir = "in"
+width = 1
+[[port]]
+name = "paddr"
+desc = "APB byte address of the register (word aligned; 0x00-0x7C all mapped)"
+dir = "in"
+width = 7
+[[port]]
+name = "pwdata"
+desc = "APB write data"
+dir = "in"
+width = 32
+[[port]]
+name = "prdata"
+desc = "APB read data, valid with `pready` (0 otherwise; 0xFFFFFFFF on a write or a refused access)"
+dir = "out"
+width = 32
+[[port]]
+name = "pready"
+desc = "APB ready: the access ends (its third cycle)"
+dir = "out"
+width = 1
+[[port]]
+name = "pslverr"
+desc = "APB error, with `pready`: the access was refused (misaligned address or a bad response code)"
+dir = "out"
+width = 1
+[[port]]
+name = "scl_i"
+desc = "I2C clock line as seen on the bus (other devices; 1 when released). The block ANDs it with its own drive."
+dir = "in"
+width = 1
+[[port]]
+name = "sda_i"
+desc = "I2C data line as seen on the bus (other devices; 1 when released). The block ANDs it with its own drive."
+dir = "in"
+width = 1
+[[port]]
+name = "scl_en"
+desc = "open-drain drive of SCL: 1 pulls the clock line low (controller clocking, target stretching, OVRD)"
+dir = "out"
+width = 1
+[[port]]
+name = "sda_en"
+desc = "open-drain drive of SDA: 1 pulls the data line low (START, STOP, data and ACK bits, OVRD)"
+dir = "out"
+width = 1
+[[port]]
+name = "irq"
+desc = "interrupt lines (INTR_STATE AND INTR_ENABLE, registered): 0 fmt_threshold, 1 rx_threshold, 2 acq_threshold, 3 rx_overflow, 4 controller_halt, 5 scl_interference, 6 sda_interference, 7 stretch_timeout, 8 sda_unstable, 9 cmd_complete, 10 tx_stretch, 11 tx_threshold, 12 acq_stretch, 13 unexp_stop, 14 host_timeout"
+dir = "out"
+width = 15
+[[port]]
+name = "err"
+desc = "alarm: the IP's bus-integrity alert, a malformed alert pair, or a wrong response integrity code (level)"
+dir = "out"
+width = 1
+
+[[op]]
+name = "Register read"
+when = "`psel` = 1, `pwrite` = 0 at a word-aligned `paddr`, then `penable` = 1"
+response = "`pready` = 1 in the access's third cycle with `prdata` = the register as it stood in the setup cycle; reading RDATA pops the receive FIFO, ACQDATA the acquisition FIFO, TARGET_NACK_COUNT clears it (IIC-005)"
+latency = "3 cycles"
+errors = "`pslverr` on a misaligned address (prdata 0xFFFFFFFF)"
+
+[[op]]
+name = "Register write"
+when = "`psel` = 1, `pwrite` = 1, then `penable` = 1"
+response = "`pready` = 1 in the third cycle, `prdata` = 0xFFFFFFFF; the register changes at the end of the setup cycle; FDATA, TXDATA and FIFO_CTRL act one cycle later (a FIFO push or reset) (IIC-005)"
+latency = "3 cycles"
+errors = "`pslverr` on a misaligned address"
+
+[[op]]
+name = "Controller transaction"
+when = "CTRL.ENABLEHOST = 1 and FDATA entries in the format FIFO (START flag with an address byte, data bytes, STOP flag), the bus free"
+response = "START (SDA low while SCL high: t_r + tsu_sta, then t_f + thd_sta), each byte MSB first (SCL low tlow, high t_r + thigh), the target's ACK sampled on the ninth clock, STOP (t_r + tsu_sto) and both lines released; INTR cmd_complete (IIC-001)"
+latency = "per bit tlow + t_r + thigh + t_f cycles at the configured TIMING0-4, plus the START and STOP phases; the lines pass a 2-flop synchronizer (2 cycles) and the drive a flop (1 cycle)"
+errors = "an unexpected NACK halts the controller: CONTROLLER_EVENTS.NACK, INTR controller_halt, SCL held low until software clears the event (IIC-004); sda_unstable, sda/scl_interference"
+
+[[op]]
+name = "Controller read"
+when = "an FDATA entry with READB (count in FBYTE, 0 = 256) after an address with R/W = 1"
+response = "the controller clocks in that many bytes, ACKs all but the last (unless RCONT), pushes each into the receive FIFO (RDATA, HOST_FIFO_STATUS.RXLVL) (IIC-003)"
+latency = "each byte is in RDATA t_f + thd_dat cycles after its eighth SCL pulse ends"
+errors = "rx_overflow when the receive FIFO (64) is full"
+
+[[op]]
+name = "Target address and write"
+when = "CTRL.ENABLETARGET = 1, a START on the bus and an address byte matching TARGET_ID (address AND mask, a non-zero mask)"
+response = "the target ACKs the address and every data byte; the ACQ FIFO receives the address byte with signal START (or RESTART), each data byte (DATA) and the STOP (signal STOP) (IIC-002)"
+latency = "an entry is written thd_dat cycles after the ACK's SCL pulse ends"
+errors = "SCL stretched while the ACQ FIFO (268) has two or fewer free places (acq_stretch); NACK after TARGET_TIMEOUT_CTRL"
+
+[[op]]
+name = "Target read"
+when = "the address matches with R/W = 1 and TXDATA holds a byte"
+response = "the target drives the TX FIFO's byte MSB first, each next bit thd_dat cycles after SCL falls, and pops the byte when the controller's ACK pulse ends; it stretches SCL while the TX FIFO is empty or the ACQ FIFO holds more than one entry (tx_stretch) (IIC-003)"
+latency = "SDA follows each SCL falling edge by thd_dat cycles (plus the 2-cycle synchronizer and the output flop)"
+errors = "unexp_stop when a STOP ends a read before the controller NACKs; TARGET_EVENTS (bus_timeout, arbitration_lost) stretch further reads"
+
+[[op]]
+name = "FIFO reset"
+when = "a write to FIFO_CTRL with RXRST, FMTRST, ACQRST or TXRST"
+response = "that FIFO is emptied in the cycle after the write's setup cycle"
+latency = "2 cycles from the setup cycle"
+errors = "–"
+
+[[op]]
+name = "Interrupts"
+when = "an event or status condition with its INTR_ENABLE bit"
+response = "event-type bits latch in INTR_STATE until written 1 (W1C); status-type bits (fmt/rx/acq/tx_threshold, controller_halt, tx_stretch, acq_stretch) follow their condition; `irq` = INTR_STATE AND INTR_ENABLE, registered (IIC-004)"
+latency = "event: INTR_STATE 1 cycle, `irq` 2 cycles after the event; status: both 1 cycle after the condition"
+errors = "–"

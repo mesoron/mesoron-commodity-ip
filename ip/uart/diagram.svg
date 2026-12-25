@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 832 302" width="832" height="302" font-family="Calibri, Arial, sans-serif" font-size="11">
+<defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#14395b"/></marker><marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#b00020"/></marker></defs>
+<rect x="0" y="0" width="832" height="302" fill="#ffffff"/>
+<text x="416.0" y="22" text-anchor="middle" font-size="16" font-weight="bold" fill="#14395b">io_uart</text>
+<text x="416.0" y="38" text-anchor="middle" font-size="10.5" fill="#444">Interfaces and peripherals · how it is built: 2 sub-blocks, 1 parts of own logic</text>
+<rect x="190" y="62.0" width="178" height="74" rx="5" fill="#eef3f8" stroke="#14395b" stroke-width="1.3"/>
+<text x="197" y="76.0" font-weight="bold" fill="#14395b">apb2tlul</text>
+<text x="362" y="76.0" text-anchor="end" font-size="9.5" fill="#666">u_bridge</text>
+<text x="197" y="91.0" font-size="9.5" fill="#333">APB to TileLink-UL , one access at</text>
+<text x="197" y="103.0" font-size="9.5" fill="#333">a time</text>
+<rect x="190" y="152.0" width="178" height="74" rx="5" fill="#eef3f8" stroke="#14395b" stroke-width="1.3"/>
+<text x="197" y="166.0" font-weight="bold" fill="#14395b">uart</text>
+<text x="362" y="166.0" text-anchor="end" font-size="9.5" fill="#666">u_uart</text>
+<text x="197" y="181.0" font-size="9.5" fill="#333">third-party core (OpenTitan)</text>
+<text x="197" y="212.0" font-size="8.5" fill="#1f4e79">out: tx, tx_en, irq +8</text>
+<rect x="464" y="107.0" width="178" height="74" rx="5" fill="#f4f4f4" stroke="#14395b" stroke-width="1.3"/>
+<text x="471" y="121.0" font-weight="bold" fill="#14395b">(own logic)</text>
+<text x="471" y="136.0" font-size="9.5" fill="#333">ack_q; err</text>
+<path d="M368,99.0 C416.0,99.0 416.0,144.0 464,144.0" fill="none" stroke="#14395b" stroke-width="1.2" marker-end="url(#ar)"/>
+<rect x="361.88" y="99.60832" width="66.0" height="11" fill="#ffffff" fill-opacity="0.85"/>
+<text x="394.88" y="107.60832" text-anchor="middle" font-size="8.5" fill="#355">bridge_err</text>
+<line x1="144" y1="162.0" x2="190" y2="162.0" stroke="#1f4e79" stroke-width="1.2" marker-end="url(#ar)"/>
+<text x="140" y="165.0" text-anchor="end" font-size="9" fill="#1f4e79">rx</text>
+<line x1="642" y1="143.0" x2="688" y2="143.0" stroke="#b00020" stroke-width="1.2" marker-end="url(#arr)"/>
+<text x="692" y="146.0" font-size="9" fill="#b00020">err</text>
+<text x="10" y="278" font-size="10" fill="#777">Drawn from the RTL: each box a sub-block (module in bold, instance at the right, its role from the comment above it in the RTL), dashed a third-party core, grey this level's own logic;</text>
+<text x="10" y="292" font-size="10" fill="#777">arrows the nets between them (feedback dashed below), inputs on the left, outputs on the right, alarms red. 3 boxes, 1 connections.</text>
+</svg>

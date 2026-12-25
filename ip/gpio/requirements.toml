@@ -1,0 +1,40 @@
+# Copyright 2026 Mesoron
+# SPDX-License-Identifier: Apache-2.0
+# Requirements of io_gpio: OpenTitan's gpio behind our APB bridge.
+# Sources: OpenTitan at commit 96f90ea5, hw/top_earlgrey/ip_autogen/gpio/doc (Apache-2.0).
+
+[[req]]
+id = "GPIO-001"
+text = "DIRECT_OUT and DIRECT_OE set the pins' levels and output enables; MASKED_OUT_LOWER and MASKED_OUT_UPPER change only the bits whose mask (upper 16 bits of the write) is set, and DIRECT_OUT reads back the result."
+source = "OpenTitan gpio, registers.md (DIRECT_OUT, DIRECT_OE, MASKED_OUT_*), commit 96f90ea5"
+verify = ["test:outputs", "test:all_pins_out", "test:per_pin_all", "test:per_pin_view"]
+
+[[req]]
+id = "GPIO-002"
+text = "DATA_IN shows the pins' levels a few cycles after they change (input synchronizer)."
+source = '''OpenTitan gpio, theory_of_operation.md ("there is still ... input CDC synchronizer delay"), commit 96f90ea5'''
+verify = ["test:inputs", "test:all_pins_irq"]
+
+[[req]]
+id = "GPIO-003"
+text = "A rising edge on a pin enabled in INTR_CTRL_EN_RISING and a falling edge on a pin enabled in INTR_CTRL_EN_FALLING set their INTR_STATE bits and, when enabled, their interrupt lines; other pins raise nothing; writing 1 clears them."
+source = "OpenTitan gpio, registers.md (INTR_CTRL_EN_*, INTR_STATE), commit 96f90ea5"
+verify = ["test:irq_edges", "test:all_pins_irq", "test:levels_and_test"]
+
+[[req]]
+id = "GPIO-004"
+text = "With CTRL_EN_INPUT_FILTER set for a pin, a pulse shorter than 16 cycles does not reach DATA_IN, a level held longer does."
+source = '''OpenTitan gpio, theory_of_operation.md ("This 16-cycle filter is applied to both the DATA_IN register and the interrupt detection logic"), commit 96f90ea5'''
+verify = ["test:filter_glitch", "test:all_pins_irq"]
+
+[[req]]
+id = "GPIO-005"
+text = "Register access through APB: every access ends with `pready` in its third cycle; after reset all registers read 0 and no pin is driven; an access outside the register map ends with `pslverr` and changes nothing."
+source = "Mesoron (apb2tlul); registers.md (reset values)"
+verify = ["test:reset_values", "test:bus_errors", "test:per_pin_all", "test:per_pin_view"]
+
+[[req]]
+id = "GPIO-006"
+text = "Without a hardware fault `err` is never raised."
+source = "Mesoron library"
+verify = ["test:reset_values", "test:outputs", "test:inputs", "test:irq_edges", "test:bus_errors", "test:all_pins_out", "test:all_pins_irq", "test:per_pin_all"]
